@@ -62,8 +62,8 @@
 }
 .pstrip .tag-side .turn { width: 6px; height: 6px; border-radius: 50%; background: var(--brass); box-shadow: 0 0 0 3px var(--brass-soft); }
 .pstrip .tag-side .pdot { width: 9px; height: 9px; border-radius: 2px; border: 1px solid rgba(0, 0, 0, 0.35); }
-.pstrip .tag-side .pdot.w { background: #f3ecdf; }
-.pstrip .tag-side .pdot.b { background: #17130f; }
+.pstrip .tag-side .pdot.w { background: #f7f5f0; }
+.pstrip .tag-side .pdot.b { background: #111113; }
 
 /* evaluation ribbon */
 .eval-col {
@@ -101,7 +101,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(180deg, #f8f1e4, #d9ceba);
+  background: linear-gradient(180deg, #ffffff, #dcdad5);
   transition: height 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .eval-bar.flipped .eval-bar-white { bottom: auto; top: 0; }
@@ -127,12 +127,12 @@ cg-board {
 }
 cg-board piece { filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.22)); }
 .mini-board cg-board piece { filter: none; }
-cg-board square.last-move { background-color: rgba(210, 165, 78, 0.38); }
-cg-board square.selected { background-color: rgba(210, 165, 78, 0.55); }
+cg-board square.last-move { background-color: color-mix(in srgb, var(--brass) 42%, transparent); }
+cg-board square.selected { background-color: color-mix(in srgb, var(--brass) 60%, transparent); }
 cg-board square.move-dest { background: radial-gradient(rgba(27, 21, 9, 0.38) 20%, rgba(27, 21, 9, 0) 22%); }
 cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 79%, rgba(27, 21, 9, 0.36) 80%); }
-cg-board square.move-dest:hover { background: rgba(210, 165, 78, 0.32); }
-cg-board square.check { background: radial-gradient(ellipse at center, rgba(219, 110, 93, 1) 0%, rgba(219, 110, 93, 0.8) 30%, rgba(219, 110, 93, 0) 85%); }
+cg-board square.move-dest:hover { background: color-mix(in srgb, var(--brass) 36%, transparent); }
+cg-board square.check { background: radial-gradient(ellipse at center, rgba(255, 64, 64, 1) 0%, rgba(255, 64, 64, 0.8) 30%, rgba(255, 64, 64, 0) 85%); }
 .cg-wrap coords { font-family: var(--font-display); font-weight: 700; font-size: 9.5px; letter-spacing: 0.02em; opacity: 1; }
 .orientation-white .ranks :nth-child(odd),
 .orientation-white .files :nth-child(even),
@@ -147,7 +147,7 @@ cg-board square.check { background: radial-gradient(ellipse at center, rgba(219,
 .mini-board .board { width: 100%; height: 100%; border-radius: 4px; overflow: hidden; }
 
 /* promotion picker */
-.promo-veil { position: absolute; inset: 0; z-index: 20; background: rgba(15, 13, 11, 0.45); border-radius: 5px; }
+.promo-veil { position: absolute; inset: 0; z-index: 20; background: rgba(0, 0, 0, 0.45); border-radius: 5px; }
 .promo.cg-wrap { position: absolute; width: 12.5%; height: 50%; display: flex; flex-direction: column; }
 .promo.from-bottom { flex-direction: column-reverse; }
 .promo-choice {

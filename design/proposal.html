@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timur — a design proposal</title>
+  <style>
+    @font-face {
+      font-family: 'Archivo Variable';
+      font-style: normal;
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+      src: url('./assets/fonts/archivo-var.woff2') format('woff2-variations');
+    }
+    @font-face {
+      font-family: 'Atkinson Hyperlegible Next Variable';
+      font-style: normal;
+      font-weight: 200 800;
+      src: url('./assets/fonts/atkinson-var.woff2') format('woff2-variations');
+    }
+    :root {
+      --bg: #0f0d0b;
+      --surface: #191512;
+      --line: #332b23;
+      --text: #f1eadd;
+      --text2: #c3b7a5;
+      --muted: #968b7c;
+      --dim: #6e6458;
+      --brass: #d2a54e;
+      --brass-line: rgba(210, 165, 78, 0.3);
+      --font-ui: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+      --font-display: 'Archivo Variable', system-ui, sans-serif;
+      --font-read: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background:
+        radial-gradient(900px 560px at 10% -10%, rgba(210, 165, 78, 0.06), transparent 60%),
+        linear-gradient(180deg, #14110e, #0f0d0b);
+      color: var(--text);
+      font-family: var(--font-ui);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: var(--brass); text-decoration: none; }
+    a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 52px 32px 90px; }
+    header.top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    header.top img { width: 36px; height: 36px; border-radius: 9px; }
+    .brand { font-family: var(--font-display); font-stretch: 94%; font-weight: 680; font-size: 20px; }
+    .brand span { display: block; font-family: var(--font-ui); font-size: 8.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+    header.top .right { margin-left: auto; color: var(--dim); font-size: 11px; text-align: right; line-height: 1.7; }
+    .hero { padding: 58px 0 38px; max-width: 870px; }
+    .eyebrow {
+      font-family: var(--font-display);
+      font-stretch: 100%;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin: 0 0 12px;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-stretch: 92%;
+      font-size: 56px;
+      font-weight: 660;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+    }
+    .hero .lead {
+      margin: 18px 0 0;
+      max-width: 680px;
+      font-family: var(--font-read);
+      font-size: 19px;
+      line-height: 1.55;
+      color: var(--text2);
+    }
+    .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 22px; color: var(--muted); font-size: 11.5px; }
+    .hero .meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--dim); }
+    .toc { display: flex; flex-wrap: wrap; gap: 7px; margin: 4px 0 34px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .toc a { display: inline-flex; align-items: center; height: 29px; padding: 0 10px; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: 11.5px; text-decoration: none; }
+    .toc a:hover { border-color: var(--brass-line); color: var(--text); text-decoration: none; }
+    section { margin-top: 62px; }
+    .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+    .sec-no { font-family: var(--font-display); font-stretch: 88%; font-size: 12px; font-weight: 650; color: var(--brass); letter-spacing: 0.06em; }
+    h2 { margin: 0; font-family: var(--font-display); font-stretch: 92%; font-size: 28px; font-weight: 650; letter-spacing: -0.015em; }
+    .sec-sub { margin-left: auto; color: var(--dim); font-size: 11px; }
+    .principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .principle { border: 1px solid var(--line); border-radius: 12px; padding: 17px 18px; background: linear-gradient(180deg, #1d1814, #181410); }
+    .principle .n { font-family: var(--font-display); font-stretch: 86%; font-weight: 660; font-size: 22px; color: var(--brass); }
+    .principle h3 { margin: 7px 0 5px; font-family: var(--font-display); font-stretch: 94%; font-size: 14px; font-weight: 650; }
+    .principle p { margin: 0; color: var(--muted); font-size: 11.8px; line-height: 1.5; }
+    .shot { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #14110e; }
+    .shot img { display: block; width: 100%; height: auto; }
+    .caption { display: flex; align-items: flex-start; gap: 16px; margin-top: 12px; }
+    .caption p { margin: 0; max-width: 70ch; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .caption .tag { margin-left: auto; flex: none; font-family: var(--font-display); font-stretch: 100%; font-size: 8.5px; font-weight: 650; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); border: 1px solid var(--brass-line); border-radius: 5px; padding: 3px 6px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .duo .shot { margin-top: 0; }
+    .mobile-wrap { display: grid; grid-template-columns: 390px minmax(0, 1fr); gap: 36px; align-items: start; }
+    .mobile-wrap .shot { margin-top: 0; width: 390px; max-width: 100%; }
+    .mobile-notes { padding-top: 6px; }
+    .mobile-notes h3 { margin: 0 0 8px; font-family: var(--font-display); font-stretch: 94%; font-size: 16px; font-weight: 650; }
+    .mobile-notes p { color: var(--muted); font-size: 12.5px; line-height: 1.6; max-width: 46ch; margin: 0 0 12px; }
+    .mobile-notes ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .swatches { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .sw { width: 84px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--surface); }
+    .sw i { display: block; height: 34px; }
+    .sw span { display: block; padding: 5px 7px; font-size: 9px; color: var(--muted); }
+    .sw b { display: block; font-size: 10px; color: var(--text2); font-weight: 600; }
+    .approval { margin-top: 72px; border: 1px solid var(--brass-line); border-radius: 14px; padding: 24px 26px; background: linear-gradient(180deg, rgba(210,165,78,.08), rgba(210,165,78,.02)); }
+    .approval h2 { font-size: 24px; }
+    .approval p { margin: 9px 0 0; max-width: 76ch; color: var(--text2); font-size: 13px; line-height: 1.6; }
+    .approval .foot { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--brass-line); color: var(--muted); font-size: 11px; }
+    footer { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--dim); font-size: 10.5px; display: flex; gap: 16px; flex-wrap: wrap; }
+    footer a { color: var(--muted); }
+    @media (max-width: 900px) {
+      h1 { font-size: 40px; }
+      .principles { grid-template-columns: 1fr; }
+      .duo, .mobile-wrap { grid-template-columns: 1fr; }
+      .mobile-wrap .shot { width: 100%; max-width: 390px; }
+      .caption .tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <img src="assets/logo-mark.png" alt="">
+      <div class="brand">Timur<span>Design proposal</span></div>
+      <div class="right">v1 · November 2026<br><a href="DESIGN.md">Full design specification</a></div>
+    </header>
+
+    <div class="hero">
+      <p class="eyebrow">A proposal for the interface</p>
+      <h1>The Study</h1>
+      <p class="lead">A warm room, a framed board and a quiet instrument panel. The redesign keeps the app’s best idea — the board as the hero — and gives it hierarchy, warmth and a consistent material language.</p>
+      <div class="meta">
+        <span>The board is the hero</span><span class="dot"></span>
+        <span>The accent means attention</span><span class="dot"></span>
+        <span>One primary action per surface</span><span class="dot"></span>
+        <span>Dark first, light mirrored</span>
+      </div>
+    </div>
+
+    <nav class="toc">
+      <a href="#before">Before / after</a>
+      <a href="#colour">Colour options</a>
+      <a href="#analysis">Analysis board</a>
+      <a href="#library">Library</a>
+      <a href="#review">Game review</a>
+      <a href="#endgames">Endgames</a>
+      <a href="#practice">Practice</a>
+      <a href="#notes">Notes</a>
+      <a href="#prep">Tournament prep</a>
+      <a href="#settings">Settings</a>
+      <a href="#mobile">Mobile</a>
+      <a href="#system">Visual system</a>
+    </nav>
+
+    <section id="before">
+      <div class="sec-head"><span class="sec-no">00</span><h2>Before / after</h2><span class="sec-sub">the same page, the same content</span></div>
+      <div class="shot"><img src="screenshots/before-after-analysis.png" alt="Current analysis board next to the proposed analysis board"></div>
+      <div class="caption"><p>The current build is coherent but flat: every surface is the same navy panel, the board floats, and the eval is a thin strip. The proposal warms the room, frames the board, separates the engine from the moves, and gives the page one primary action.</p><span class="tag">Direction</span></div>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-no">01</span><h2>Principles</h2><span class="sec-sub">the rules that keep it calm</span></div>
+      <div class="principles">
+        <div class="principle"><div class="n">01</div><h3>The board is the hero</h3><p>The largest area, the warmest material, the only framed object. Chrome recedes.</p></div>
+        <div class="principle"><div class="n">02</div><h3>The accent means attention</h3><p>Brass by default; Ember, Amethyst and Cobalt are options. Primary action, current move, due count, progress. Never decoration.</p></div>
+        <div class="principle"><div class="n">03</div><h3>Big numbers, quiet labels</h3><p>Accuracy, eval, score and due work are typographic moments. Everything else is a label.</p></div>
+        <div class="principle"><div class="n">04</div><h3>One material language</h3><p>Room, recess, paper, floating. The same rail, masthead, card and control rhythm on every page.</p></div>
+        <div class="principle"><div class="n">05</div><h3>Colour earns its place</h3><p>Sage for the engine; amber, clay and blue only for move quality. No colour as decoration.</p></div>
+        <div class="principle"><div class="n">06</div><h3>A study, not a game</h3><p>No streaks, confetti or mascots. The reward is a clearer picture of your chess.</p></div>
+      </div>
+      <div class="swatches">
+        <div class="sw"><i style="background:#0f0d0b"></i><span><b>Room</b>#0F0D0B</span></div>
+        <div class="sw"><i style="background:#191512"></i><span><b>Panel</b>#191512</span></div>
+        <div class="sw"><i style="background:#f1eadd"></i><span><b>Ivory</b>#F1EADD</span></div>
+        <div class="sw"><i style="background:#d2a54e"></i><span><b>Brass</b>#D2A54E</span></div>
+        <div class="sw"><i style="background:#ede4d1"></i><span><b>Board</b>#EDE4D1</span></div>
+        <div class="sw"><i style="background:#a17a55"></i><span><b>Walnut</b>#A17A55</span></div>
+        <div class="sw"><i style="background:#eee7d8"></i><span><b>Paper</b>#EEE7D8</span></div>
+        <div class="sw"><i style="background:#7e5c16"></i><span><b>Brass L</b>#7E5C16</span></div>
+      </div>
+    </section>
+
+    <section id="colour">
+      <div class="sec-head"><span class="sec-no">02</span><h2>Colour options</h2><span class="sec-sub">the fittings change, the room stays</span></div>
+      <div class="shot"><img src="screenshots/accent-options.png" alt="The same analysis board in Brass, Ember, Amethyst and Cobalt accents"></div>
+      <div class="caption"><p>Four contrast-tested accents, plus four board palettes. Only the attention colour changes: the primary button, the active place, the current move, the evaluation numerals, progress and focus. The room, the paper, the board and its frame stay the same. Brass is the house default.</p><span class="tag">Personalise</span></div>
+      <div class="duo" style="margin-top:22px">
+        <div>
+          <div class="shot"><img src="screenshots/settings-dark.png" alt="Appearance settings with mode, accent and board options"></div>
+          <div class="caption"><p>Settings → Appearance is one full-width card: mode, accent, board and a live preview.</p><span class="tag">Brass</span></div>
+        </div>
+        <div>
+          <div class="shot"><img src="screenshots/settings-ember.png" alt="Appearance settings with the Ember accent selected"></div>
+          <div class="caption"><p>The same card with Ember. The choice applies instantly and is saved with the rest of the settings.</p><span class="tag">Ember</span></div>
+        </div>
+      </div>
+      <div class="caption"><p>Individual screens: <a href="screenshots/analysis-ember.png">Ember</a> · <a href="screenshots/analysis-amethyst.png">Amethyst</a> · <a href="screenshots/analysis-cobalt.png">Cobalt</a> · <a href="screenshots/analysis-slate.png">Slate board</a>. The accent is deliberately not used on move classifications: the blue is periwinkle, away from the inaccuracy cyan, and the orange is redder than the mistake amber.</p><span class="tag">Rules</span></div>
+    </section>
+
+    <section id="analysis">
+      <div class="sec-head"><span class="sec-no">03</span><h2>Analysis board</h2><span class="sec-sub">the desk</span></div>
+      <div class="shot"><img src="screenshots/analysis-dark.png" alt="Proposed analysis board in the dark theme"></div>
+      <div class="caption"><p>A framed board with player strips, a thin evaluation ribbon and a single toolbar. The inspector is one quiet instrument: engine, scoresheet, position notes. The masthead carries the game, the opening and the save state; the brass action is “Review this game”.</p><span class="tag">Dark</span></div>
+      <div class="shot"><img src="screenshots/analysis-light.png" alt="Proposed analysis board in the light theme"></div>
+      <div class="caption"><p>Light is the same room in daylight: parchment, paper cards and darker brass. The board stays ivory and walnut; it is the one object that does not invert.</p><span class="tag">Light</span></div>
+    </section>
+
+    <section id="library">
+      <div class="sec-head"><span class="sec-no">04</span><h2>Library</h2><span class="sec-sub">find the game, see the body of work</span></div>
+      <div class="shot"><img src="screenshots/library-dark.png" alt="Proposed library with stats, openings and game rows"></div>
+      <div class="caption"><p>Four quiet stats, one filter bar, an opening tree and game rows that read like a crosstable. Accuracy is a numeral with a brass meter; result is a single score glyph. On wide screens a preview column will show the selected game without leaving the list.</p><span class="tag">Dense</span></div>
+    </section>
+
+    <section id="review">
+      <div class="sec-head"><span class="sec-no">05</span><h2>Game review</h2><span class="sec-sub">turn a game into a lesson</span></div>
+      <div class="shot"><img src="screenshots/review-dark.png" alt="Proposed completed game review"></div>
+      <div class="caption"><p>Board and evaluation on the left; accuracy, the selected move, the turning points on the right. The move strip keeps direct access to the scoresheet without giving up the board. “Retry this move” is the one accent action.</p><span class="tag">Complete</span></div>
+    </section>
+
+    <section id="endgames">
+      <div class="sec-head"><span class="sec-no">06</span><h2>Endgames</h2><span class="sec-sub">syllabus, due work, mastery</span></div>
+      <div class="shot"><img src="screenshots/endgames-dark.png" alt="Proposed endgame syllabus"></div>
+      <div class="caption"><p>A hero with the mastery ring and the due count, then two groups of study cards. Each card carries the board, the result, the spaced-repetition dots and a status that is honest: mastered, next in three days, due today, not started.</p><span class="tag">Train</span></div>
+    </section>
+
+    <section id="practice">
+      <div class="sec-head"><span class="sec-no">07</span><h2>Practice</h2><span class="sec-sub">choose a session, start in seconds</span></div>
+      <div class="shot"><img src="screenshots/practice-dark.png" alt="Proposed practice setup"></div>
+      <div class="caption"><p>Side and strength are visual choices, not radios. The preview board confirms the setup in plain language. Recent games sit underneath so the last session is one click away.</p><span class="tag">Setup</span></div>
+    </section>
+
+    <section id="notes">
+      <div class="sec-head"><span class="sec-no">08</span><h2>Notes</h2><span class="sec-sub">a study journal</span></div>
+      <div class="shot"><img src="screenshots/notes-dark.png" alt="Proposed notes page with a reading sheet"></div>
+      <div class="caption"><p>Notes get the reading face: Iowan/Palatino, 68-character lines and a paper sheet. The linked position sits at the foot of the note, beside the tournament and the game. Tags stay small and useful; the pin is a brass mark.</p><span class="tag">Dark</span></div>
+      <div class="shot" style="margin-top:18px"><img src="screenshots/notes-light.png" alt="Proposed notes page in the light theme"></div>
+      <div class="caption"><p>The same note in daylight: parchment ground, paper sheet, darker brass. Long-form reading is the one place where the interface becomes a page.</p><span class="tag">Light</span></div>
+    </section>
+
+    <section id="prep">
+      <div class="sec-head"><span class="sec-no">09</span><h2>Tournament prep</h2><span class="sec-sub">a round-by-round briefing</span></div>
+      <div class="shot"><img src="screenshots/prep-dark.png" alt="Proposed tournament preparation page"></div>
+      <div class="caption"><p>One ticket for the event in focus, a round timeline with results as single glyphs, a checklist and opponent scouting as opening shares. The next round is the only row with a brass wash.</p><span class="tag">Prepare</span></div>
+    </section>
+
+    <section id="settings">
+      <div class="sec-head"><span class="sec-no">10</span><h2>Settings</h2><span class="sec-sub">a calm control room</span></div>
+      <div class="shot"><img src="screenshots/settings-dark.png" alt="Proposed settings page"></div>
+      <div class="caption"><p>A sticky index and two columns of cards. Appearance is now one full-width control: mode, accent, board and a live preview. The engine is shown as an allocation of the machine’s cores. The masthead says “All changes saved”; there is no page-level save button.</p><span class="tag">Control</span></div>
+    </section>
+
+    <section id="mobile">
+      <div class="sec-head"><span class="sec-no">11</span><h2>Mobile</h2><span class="sec-sub">the board, not the chrome</span></div>
+      <div class="mobile-wrap">
+        <div class="shot"><img src="screenshots/mobile-dark.png" alt="Proposed mobile analysis screen"></div>
+        <div class="mobile-notes">
+          <h3>The board still leads</h3>
+          <p>At 390px the board is still the largest object. The masthead compresses to an eyebrow, title and one action; the toolbar becomes icons; the engine becomes a summary card; navigation moves to the bottom.</p>
+          <ul>
+            <li>Player strips stay visible so you never lose who is who.</li>
+            <li>The eval ribbon and number remain readable at 8px.</li>
+            <li>Touch targets are at least 44px where the layout allows.</li>
+            <li>Sheets replace side panels; the back gesture is never the only way out.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="system">
+      <div class="sec-head"><span class="sec-no">12</span><h2>Visual system</h2><span class="sec-sub">one page of tokens and parts</span></div>
+      <div class="shot"><img src="screenshots/system-dark.png" alt="Proposed visual system sheet"></div>
+      <div class="caption"><p>Colour, type, controls, move classes, navigation states, the board and the 12-column stage. The full token tables, page rules, accessibility notes, responsive behaviour and implementation plan are in the <a href="DESIGN.md">design specification</a>.</p><span class="tag">System</span></div>
+    </section>
+
+    <div class="approval">
+      <p class="eyebrow">Next</p>
+      <h2>Approve the direction, then I build it</h2>
+      <p>Nothing in the application has been changed. The mockups are static HTML in <code>design/</code>, separate from the running app. On approval I would start with the shell, the analysis board and game review — the pages you see first — and move through the library, notes, endgames, practice, prep and settings. The specification includes the implementation order, files, test plan and everything that is deliberately out of scope.</p>
+      <p><strong>Four decisions worth making before the build:</strong> the warm “Study” direction versus keeping the current cool navy; the serif for notes and explanations; the default accent (Brass recommended, with Ember, Amethyst and Cobalt available); and whether the first slice is the whole app or shell + analysis + review.</p>
+      <div class="foot">Timur · design proposal v1 · mockups rendered at 1440×900 and 390×844 · all sample games and names are invented.</div>
+    </div>
+
+    <footer>
+      <span>Files: <a href="DESIGN.md">DESIGN.md</a> · <a href="mockup.html">mockup.html</a> · <a href="screenshots/">screenshots/</a></span>
+      <span style="margin-left:auto">No application files were modified.</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -108,9 +108,8 @@
 }
 .ap-mode.on { border-color: var(--brass-line); box-shadow: 0 0 0 1px var(--brass-line), inset 0 0 0 1px var(--brass-soft); }
 .ap-mode .prev { display: block; position: relative; height: 32px; border-radius: 4px; border: 1px solid var(--line); overflow: hidden; }
-.ap-mode .prev.dark { background: #14110e; }
-.ap-mode .prev.light { background: #f4eee1; }
-.ap-mode .prev.system { background: linear-gradient(105deg, #14110e 50%, #f4eee1 50%); }
+.ap-mode .prev.dark { background: #050505; }
+.ap-mode .prev.light { background: #fafafc; }
 .ap-mode .prev::before { content: ''; position: absolute; left: 4px; top: 5px; width: 12px; height: 22px; border-radius: 2px; background: rgba(255, 255, 255, 0.1); }
 .ap-mode .prev.light::before { background: rgba(0, 0, 0, 0.08); }
 .ap-mode .prev::after { content: ''; position: absolute; left: 21px; right: 4px; top: 5px; height: 8px; border-radius: 2px; background: rgba(255, 255, 255, 0.13); }

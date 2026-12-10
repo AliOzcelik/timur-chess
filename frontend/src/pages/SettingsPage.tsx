@@ -5,7 +5,7 @@ import { MiniBoard } from '../components/MiniBoard'
 import { useLoad } from '../hooks/useLoad'
 import { api, type Accent, type AppSettings, type Backup, type BoardPalette, type LlmStatus, type SettingsView, type Theme } from '../lib/api'
 import { formatDate } from '../lib/format'
-import { applyAppearance } from '../state/theme'
+import { applyAppearance, effectiveTheme as effective } from '../state/theme'
 import { useHealth } from '../state/health'
 import { toast } from '../state/toast'
 
@@ -27,19 +27,18 @@ const SECTIONS = [
 const MODES: { id: Theme; label: string }[] = [
   { id: 'dark', label: 'Dark' },
   { id: 'light', label: 'Light' },
-  { id: 'system', label: 'System' },
 ]
 const ACCENTS: { id: Accent; label: string; sw: string }[] = [
-  { id: 'brass', label: 'Brass', sw: '#D2A54E' },
-  { id: 'ember', label: 'Ember', sw: '#E2874B' },
-  { id: 'amethyst', label: 'Amethyst', sw: '#B79ADE' },
-  { id: 'cobalt', label: 'Cobalt', sw: '#7C8FE8' },
+  { id: 'brass', label: 'Brass', sw: '#F7B52C' },
+  { id: 'ember', label: 'Ember', sw: '#FF7538' },
+  { id: 'amethyst', label: 'Amethyst', sw: '#B688FF' },
+  { id: 'cobalt', label: 'Cobalt', sw: '#5A85FF' },
 ]
 const BOARDS: { id: BoardPalette; label: string; b1: string; b2: string }[] = [
-  { id: 'walnut', label: 'Walnut', b1: '#EDE4D1', b2: '#A17A55' },
-  { id: 'slate', label: 'Slate', b1: '#E9E3D5', b2: '#7D8EA0' },
-  { id: 'moss', label: 'Moss', b1: '#EDE6D3', b2: '#6F7F63' },
-  { id: 'rosewood', label: 'Rosewood', b1: '#F0E3D2', b2: '#8E5E55' },
+  { id: 'walnut', label: 'Walnut', b1: '#F2DCB3', b2: '#B97E48' },
+  { id: 'slate', label: 'Slate', b1: '#E4EBF2', b2: '#5C87B4' },
+  { id: 'moss', label: 'Moss', b1: '#EEEED2', b2: '#6E9E4F' },
+  { id: 'rosewood', label: 'Rosewood', b1: '#F5E0CF', b2: '#B0574A' },
 ]
 
 /** Highlights the section of the settings that is on screen. */
@@ -79,9 +78,9 @@ function AppearanceCard({ s, onSave }: { s: AppSettings; onSave: (c: Partial<App
           <div className="ap-label">Mode</div>
           <div className="ap-modes">
             {MODES.map((m) => (
-              <button key={m.id} type="button" role="radio" aria-checked={s.theme === m.id} className={`ap-mode ${s.theme === m.id ? 'on' : ''}`} onClick={() => choose({ theme: m.id })}>
+              <button key={m.id} type="button" role="radio" aria-checked={effective(s.theme) === m.id} className={`ap-mode ${effective(s.theme) === m.id ? 'on' : ''}`} onClick={() => choose({ theme: m.id })}>
                 <span className={`prev ${m.id}`} aria-hidden="true" />
-                <span className="lbl">{m.id === 'system' ? 'Same as this Mac' : m.label}{s.theme === m.id && <Icon name="check" size={11} />}</span>
+                <span className="lbl">{m.label}{effective(s.theme) === m.id && <Icon name="check" size={11} />}</span>
               </button>
             ))}
           </div>

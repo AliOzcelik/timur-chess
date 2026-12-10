@@ -19,14 +19,14 @@ const PROMO_ROLES = ['queen', 'knight', 'rook', 'bishop'] as const
 const ROLE_LETTER: Record<(typeof PROMO_ROLES)[number], string> = { queen: 'q', knight: 'n', rook: 'r', bishop: 'b' }
 
 export const BRUSHES = {
-  green: { key: 'g', color: '#3aa35f', opacity: 0.85, lineWidth: 10 },
-  red: { key: 'r', color: '#d55e00', opacity: 0.85, lineWidth: 10 },
-  blue: { key: 'b', color: '#4a90c8', opacity: 0.85, lineWidth: 10 },
-  yellow: { key: 'y', color: '#c9a24a', opacity: 0.85, lineWidth: 10 },
-  paleGreen: { key: 'pg', color: '#3aa35f', opacity: 0.45, lineWidth: 8 },
-  paleBlue: { key: 'pb', color: '#4a90c8', opacity: 0.42, lineWidth: 8 },
+  green: { key: 'g', color: '#1fc46a', opacity: 0.85, lineWidth: 10 },
+  red: { key: 'r', color: '#ff4a2e', opacity: 0.85, lineWidth: 10 },
+  blue: { key: 'b', color: '#2f9bff', opacity: 0.85, lineWidth: 10 },
+  yellow: { key: 'y', color: '#ffbf1f', opacity: 0.85, lineWidth: 10 },
+  paleGreen: { key: 'pg', color: '#1fc46a', opacity: 0.45, lineWidth: 8 },
+  paleBlue: { key: 'pb', color: '#2f9bff', opacity: 0.42, lineWidth: 8 },
   paleGrey: { key: 'pgr', color: '#9aa7b4', opacity: 0.4, lineWidth: 7 },
-  threat: { key: 't', color: '#d55e00', opacity: 0.7, lineWidth: 9 },
+  threat: { key: 't', color: '#ff4a2e', opacity: 0.7, lineWidth: 9 },
 }
 
 export function Board({ fen, orientation, lastMove, movable, shapes, onMove }: BoardProps) {

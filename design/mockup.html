@@ -1,0 +1,1517 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timur — proposed design</title>
+  <link rel="stylesheet" href="assets/pieces.css">
+  <link rel="stylesheet" href="mockup.css">
+  <script src="mockup.js" defer></script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-review" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M7.5 15.5l3.8-4.6 3 3 4.7-6.4"/><circle cx="19" cy="7.5" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-library" viewBox="0 0 24 24"><path d="M4.5 5A1.5 1.5 0 016 3.5h3.5v17H6A1.5 1.5 0 014.5 19zM9.5 3.5H13v17H9.5z"/><path d="M13.6 4.9l3.7.9-3 15-3.7-.9"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5M9 12h7M9 15.5h5"/></symbol>
+    <symbol id="i-endgame" viewBox="0 0 24 24"><path d="M4.5 8l4 3.5L12 5l3.5 6.5 4-3.5v9.5h-15z"/><path d="M4.5 20.5h15"/></symbol>
+    <symbol id="i-practice" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-prep" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.5 14h2M13.5 14h2M8.5 17.2h2"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9.5M17.5 7H20M4 17h2M10 17h10"/><circle cx="15.5" cy="7" r="2.1"/><circle cx="8" cy="17" r="2.1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.3 15.3L20.5 20.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M7.5 4.5v15m0 0l-3-3m3 3l3-3M16.5 19.5v-15m0 0l-3 3m3-3l3 3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l4.2-1L19 8.2 15.8 5 5 15.8z"/><path d="M13.8 6.8l3.4 3.4"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6"/><path d="M4.5 16.5V20h15v-3.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2"/><path d="M16 8.5V5A1.5 1.5 0 0014.5 3.5H5A1.5 1.5 0 003.5 5v9.5A1.5 1.5 0 005 16h3.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 16.8l-5.5 3.7z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l4.8 4.8L19.5 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-chevd" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-first" viewBox="0 0 24 24"><path d="M18 5v14M15.5 12L6.5 6v12z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5.5L7.5 12l7.5 6.5z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5.5l7.5 6.5L9 18.5z"/></symbol>
+    <symbol id="i-last" viewBox="0 0 24 24"><path d="M6 5v14M8.5 12l9-6v12z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></symbol>
+    <symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3.5h6l-1 6 3 3V15H7v-2.5l3-3zM12 15v5.5"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.4 5.6 1.9-5.6 1.9L12 18.1l-1.9-5.4L4.5 10.8l5.6-1.9z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2"/><path d="M12 11v5.5M12 7.7v.4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4-4m4 4l4-4M4.5 20h15"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4l4 4M4.5 20h15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 11-2.2-5.3"/><path d="M19.5 4v4h-4"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3.5c3 4 6 6.3 6 10a6 6 0 11-12 0c0-2.2 1-4.2 2.5-5.7.4 2 1.4 3.2 2.5 3.7C11.5 8.7 12 6 12 3.5z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5M7.8 17.8l-1 .9a3.4 3.4 0 01-4.8-4.8l2.8-2.8A3.4 3.4 0 019.6 11M16.2 6.2l1-.9a3.4 3.4 0 014.8 4.8l-2.8 2.8a3.4 3.4 0 01-4.8 0"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M13 4h7v7M20 4l-8.5 8.5"/><path d="M18 14v5a1.5 1.5 0 01-1.5 1.5H5A1.5 1.5 0 013.5 19V7.5A1.5 1.5 0 015 6h5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 0c3-2 6 1.5 9 0v8c-3 1.5-6-2-9 0"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v17.5H6.5A2.5 2.5 0 004 23z"/><path d="M4 5.5V23M8 7h8"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3.2 2.4-5.2 5.5-5.2s5.5 2 5.5 5.2"/><path d="M16 5.7a3.2 3.2 0 010 5.7M17 14.4c2.2.5 3.5 2.3 3.5 5.1"/></symbol>
+  </defs>
+</svg>
+
+<template id="tpl-rail">
+  <aside class="rail">
+    <div class="brand">
+      <img src="assets/logo-mark.png" alt="">
+      <div>
+        <div class="brand-name">Timur</div>
+        <div class="brand-sub">Chess trainer</div>
+      </div>
+    </div>
+    <div class="search">
+      <svg class="i i-sm"><use href="#i-search"/></svg>
+      <span>Search or jump to…</span>
+      <kbd>⌘K</kbd>
+    </div>
+    <div class="nav-group">
+      <p class="nav-label">Study</p>
+      <a class="nav-item" data-nav="analysis" href="#analysis"><svg class="i"><use href="#i-board"/></svg><span>Analysis</span></a>
+      <a class="nav-item" data-nav="review" href="#review"><svg class="i"><use href="#i-review"/></svg><span>Game review</span></a>
+      <a class="nav-item" data-nav="library" href="#library"><svg class="i"><use href="#i-library"/></svg><span>Library</span></a>
+      <a class="nav-item" data-nav="notes" href="#notes"><svg class="i"><use href="#i-notes"/></svg><span>Notes</span></a>
+    </div>
+    <div class="nav-group">
+      <p class="nav-label">Train</p>
+      <a class="nav-item" data-nav="endgames" href="#endgames"><svg class="i"><use href="#i-endgame"/></svg><span>Endgames</span><span class="nav-badge">3</span></a>
+      <a class="nav-item" data-nav="practice" href="#practice"><svg class="i"><use href="#i-practice"/></svg><span>Practice</span><span class="nav-badge">8</span></a>
+      <a class="nav-item" data-nav="prep" href="#prep"><svg class="i"><use href="#i-prep"/></svg><span>Tournament prep</span></a>
+    </div>
+    <div class="rail-foot">
+      <a class="nav-item" data-nav="settings" href="#settings"><svg class="i"><use href="#i-settings"/></svg><span>Settings</span></a>
+      <div class="engine-card">
+        <div class="engine-top"><span class="dot"></span>Stockfish 19</div>
+        <div class="engine-meta">8 threads · 1 GB hash</div>
+        <div class="engine-bars"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </aside>
+</template>
+
+<!-- ===================================================================
+     ANALYSIS — dark
+     =================================================================== -->
+<section class="screen theme-dark" id="analysis">
+  <div class="app" data-nav="analysis">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Study <span class="sep">/</span> <span class="quiet">Analysis</span></p>
+          <h1>Analysis board</h1>
+          <p class="page-sub">
+            <span class="strong">A. Volkov — M. Lindqvist</span>
+            <span class="sep"></span><span>Reykjavík Open 2026 · Round 6</span>
+            <span class="sep"></span><span><span class="eco">C88</span> Ruy Lopez, Closed</span>
+            <span class="sep"></span><span class="save-ok" style="display:inline-flex;align-items:center;gap:5px;color:var(--muted)"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-check"/></svg>Saved to library</span>
+          </p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost"><svg class="i"><use href="#i-plus"/></svg>New board</button>
+          <button class="btn btn-primary"><svg class="i"><use href="#i-spark"/></svg>Review this game</button>
+        </div>
+      </header>
+
+      <div class="analysis-grid">
+        <div class="board-col">
+          <div class="board-shell">
+            <div class="pstrip top">
+              <span class="avatar">AV</span>
+              <span class="name">A. Volkov</span>
+              <span class="rating">2612</span>
+              <span class="tag-side"><span class="pdot w"></span>White</span>
+            </div>
+            <div class="board-row">
+              <div class="eval-col">
+                <div class="eval-num">+0.26</div>
+                <div class="eval-bar"><span class="fill" style="height:53.5%"></span><span class="mid"></span></div>
+              </div>
+              <div class="board" data-fen="r2qr1k1/1b1n1pbp/p1pp1np1/1p1Pp3/2P1P3/1P3NNP/P1B2PP1/R1BQR1K1 b - - 0 17" data-last="c3c4" data-arrows="e5d4,c6d5"></div>
+            </div>
+            <div class="pstrip bottom">
+              <span class="avatar">ML</span>
+              <span class="name">M. Lindqvist</span>
+              <span class="rating">2588</span>
+              <span class="tag-side"><span class="pdot b"></span>Black <span class="turn"></span>To move</span>
+            </div>
+          </div>
+
+          <div class="board-toolbar">
+            <button class="tool"><svg class="i"><use href="#i-flip"/></svg>Flip</button>
+            <button class="tool"><svg class="i"><use href="#i-edit"/></svg>Set up</button>
+            <button class="tool"><svg class="i"><use href="#i-plus"/></svg>New</button>
+            <span class="tool-sep"></span>
+            <button class="tool"><svg class="i"><use href="#i-import"/></svg>Import</button>
+            <button class="tool"><svg class="i"><use href="#i-copy"/></svg>PGN</button>
+            <button class="tool"><svg class="i"><use href="#i-copy"/></svg>FEN</button>
+            <span class="tool-right"><button class="tool"><svg class="i"><use href="#i-save"/></svg>Saved</button></span>
+          </div>
+          <div class="board-status">
+            <span class="save-ok"><svg class="i"><use href="#i-check"/></svg>17. c4 · all changes saved</span>
+            <span class="spacer"></span>
+            <kbd class="key">←</kbd><kbd class="key">→</kbd><span style="margin:0 6px">browse</span><kbd class="key">F</kbd><span style="margin-left:5px">flip</span>
+          </div>
+        </div>
+
+        <aside class="inspector">
+          <div class="card engine-card">
+            <div class="engine-head">
+              <span class="switch"></span>
+              <span class="label">Engine</span>
+              <div class="right">
+                <span class="badge live"><span class="dot"></span>Live</span>
+                <span class="engine-name">Stockfish 19</span>
+              </div>
+            </div>
+            <div class="eval-block">
+              <div class="big-eval">+0.26</div>
+              <div class="eval-words">
+                White is slightly better
+                <div class="sub"><b>Depth 28</b> of 36 · 8.4M n/s</div>
+              </div>
+            </div>
+            <div class="engine-controls">
+              <span class="select">Lines <b>3</b> <svg class="i"><use href="#i-chevd"/></svg></span>
+              <span class="select">Depth <b>∞</b> <svg class="i"><use href="#i-chevd"/></svg></span>
+              <span class="spacer"></span>
+              <span class="chip on"><svg class="i"><use href="#i-arrow-ur"/></svg>Arrows</span>
+              <span class="chip"><svg class="i"><use href="#i-target"/></svg>Threat</span>
+            </div>
+            <div class="lines">
+              <div class="line best">
+                <span class="ev">+0.26</span>
+                <div class="pv"><b>17…exd4</b> 18.Nxd4 Nc5 19.Bb2 Rc8 20.Qd2</div>
+              </div>
+              <div class="line">
+                <span class="ev">+0.19</span>
+                <div class="pv"><b>17…cxd5</b> 18.cxd5 Nc5 19.Bb2 Qb6 20.a4</div>
+              </div>
+              <div class="line">
+                <span class="ev">+0.11</span>
+                <div class="pv"><b>17…Qb6</b> 18.a4 bxa4 19.Rxa4 c5 20.Bb5</div>
+              </div>
+            </div>
+            <div class="engine-foot"><span>MultiPV 3 · Nodes 41.2M</span><span>0.2s ago</span></div>
+          </div>
+
+          <div class="card moves-card">
+            <div class="card-head">
+              <span class="card-title">Moves</span>
+              <span class="right">33 plies · main line</span>
+            </div>
+            <div class="sheet">
+              <div class="sheet-row"><span class="no">10</span><span class="cell"><span class="mv">d4</span></span><span class="cell"><span class="mv">Nbd7</span></span></div>
+              <div class="sheet-row"><span class="no">11</span><span class="cell"><span class="mv">Nbd2</span></span><span class="cell"><span class="mv">Bb7</span></span></div>
+              <div class="sheet-row"><span class="no">12</span><span class="cell"><span class="mv">Bc2</span></span><span class="cell"><span class="mv">Re8</span></span></div>
+              <div class="sheet-row"><span class="no">13</span><span class="cell"><span class="mv">Nf1</span></span><span class="cell"><span class="mv">Bf8</span></span></div>
+              <div class="sheet-row"><span class="no">14</span><span class="cell"><span class="mv">Ng3</span></span><span class="cell"><span class="mv">g6</span></span></div>
+              <div class="sheet-row"><span class="no">15</span><span class="cell"><span class="mv">b3</span></span><span class="cell"><span class="mv">Bg7</span></span></div>
+              <div class="sheet-row"><span class="no">16</span><span class="cell"><span class="mv">d5</span></span><span class="cell"><span class="mv">c6 <span class="glyph inacc">?!</span></span></span></div>
+              <div class="sheet-row"><span class="no">17</span><span class="cell"><span class="mv cur">c4</span></span><span class="cell"></span></div>
+            </div>
+            <div class="sheet-foot">
+              <button class="icon-btn"><svg class="i"><use href="#i-first"/></svg></button>
+              <button class="icon-btn"><svg class="i"><use href="#i-prev"/></svg></button>
+              <button class="icon-btn"><svg class="i"><use href="#i-next"/></svg></button>
+              <button class="icon-btn"><svg class="i"><use href="#i-last"/></svg></button>
+              <span class="spacer"></span>
+              <span>Move 17 of 17</span>
+            </div>
+          </div>
+
+          <div class="card notes-card">
+            <div class="notes-head">
+              <svg class="i i-sm" style="color:var(--brass)"><use href="#i-notes"/></svg>
+              <span class="t">Notes on this position</span>
+              <span class="count">1</span>
+              <span class="spacer"></span>
+              <svg class="i i-sm" style="color:var(--dim)"><use href="#i-chevd"/></svg>
+            </div>
+            <div class="note-preview">
+              <p>“The knight goes to f8 and g7. Keep the b7 bishop aimed at e4, and only then open the centre.”</p>
+              <div class="meta"><span class="tag">Breyer plan</span><span>12 Nov 2026</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     LIBRARY
+     =================================================================== -->
+<section class="screen theme-dark" id="library">
+  <div class="app" data-nav="library">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Study <span class="sep">/</span> <span class="quiet">Library</span></p>
+          <h1>Library</h1>
+          <p class="page-sub">
+            <span><span class="strong">171 games</span> and 23 analyses</span>
+            <span class="sep"></span><span>57 openings</span>
+            <span class="sep"></span><span>Last import 8 Nov 2026</span>
+          </p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost"><svg class="i"><use href="#i-download"/></svg>Export PGN</button>
+          <button class="btn btn-primary"><svg class="i"><use href="#i-plus"/></svg>Add games</button>
+        </div>
+      </header>
+
+      <div class="stats-row">
+        <div class="stat">
+          <div class="label">Games played</div>
+          <div class="value">171 <small>total</small></div>
+          <div class="foot"><span class="muted">12 this month</span>
+            <span class="spark" style="margin-left:auto"><span style="height:5px"></span><span style="height:8px"></span><span style="height:6px"></span><span style="height:11px"></span><span style="height:9px"></span><span style="height:14px"></span><span style="height:12px"></span><span style="height:17px"></span></span>
+          </div>
+        </div>
+        <div class="stat">
+          <div class="label">Score</div>
+          <div class="value">61<span style="font-size:20px">%</span> <small>84 W · 39 D · 48 L</small></div>
+          <div class="score-bar"><i class="w" style="width:61%"></i><i class="d" style="width:17%"></i><i class="l" style="width:22%"></i></div>
+        </div>
+        <div class="stat">
+          <div class="label">Accuracy</div>
+          <div class="value">84.2 <small>of 100</small></div>
+          <div class="foot"><span>Last 20 reviewed games</span><span style="margin-left:auto;color:var(--success)">+2.4</span></div>
+        </div>
+        <div class="stat">
+          <div class="label">Openings</div>
+          <div class="value">57 <small>families</small></div>
+          <div class="foot"><span>Most played · <span style="color:var(--text2)">Ruy Lopez</span></span></div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <div class="field" style="width:330px">
+          <svg class="i i-sm"><use href="#i-search"/></svg>
+          <span class="grow placeholder">Search players, events, openings, tags</span>
+          <kbd>⌘F</kbd>
+        </div>
+        <span class="select">Both colours <svg class="i"><use href="#i-chevd"/></svg></span>
+        <span class="select">Any result <svg class="i"><use href="#i-chevd"/></svg></span>
+        <span class="select">Games &amp; analyses <svg class="i"><use href="#i-chevd"/></svg></span>
+        <span class="select">Last 12 months <svg class="i"><use href="#i-chevd"/></svg></span>
+        <span class="spacer"></span>
+        <button class="icon-btn filter-btn" style="border-color:var(--line);background:var(--surface2)"><svg class="i"><use href="#i-settings"/></svg></button>
+      </div>
+
+      <div class="library-grid">
+        <div class="card openings-card">
+          <div class="card-head">
+            <span class="card-title">Openings</span>
+            <span class="right">57</span>
+          </div>
+          <div class="tree">
+            <div class="tree-item all on"><span class="chev"></span><span>All openings</span><span class="cnt">171</span></div>
+            <div class="tree-sep"></div>
+            <div class="tree-item"><span class="chev"><svg class="i"><use href="#i-chevd"/></svg></span><span>Open games</span><span class="cnt">52</span></div>
+            <div class="tree-item child on">Ruy Lopez<span class="cnt">24</span></div>
+            <div class="tree-item child">Italian Game<span class="cnt">11</span></div>
+            <div class="tree-item child">Scotch Game<span class="cnt">7</span></div>
+            <div class="tree-item"><span class="chev"><svg class="i"><use href="#i-chevd"/></svg></span><span>Semi-open</span><span class="cnt">48</span></div>
+            <div class="tree-item child">Sicilian Defence<span class="cnt">22</span></div>
+            <div class="tree-item child">French Defence<span class="cnt">12</span></div>
+            <div class="tree-item child">Caro-Kann<span class="cnt">8</span></div>
+            <div class="tree-item"><span class="chev"><svg class="i"><use href="#i-chevd"/></svg></span><span>Closed games</span><span class="cnt">33</span></div>
+            <div class="tree-item child">Queen's Gambit<span class="cnt">19</span></div>
+            <div class="tree-item child">London System<span class="cnt">9</span></div>
+            <div class="tree-sep"></div>
+            <div class="tree-item"><span class="chev"><svg class="i"><use href="#i-chevd"/></svg></span><span>Endgames from games</span><span class="cnt">14</span></div>
+          </div>
+          <div class="tree-foot">Openings are matched by position, so transpositions count.</div>
+        </div>
+
+        <div class="card games-card">
+          <div class="month-head">
+            <span class="m">November 2026</span><span class="n">8 games</span>
+            <span class="sort">Newest first <svg class="i i-sm"><use href="#i-chevd"/></svg></span>
+          </div>
+          <div class="game-rows">
+            <div class="game-row">
+              <span class="res w">1</span>
+              <div class="game-main">
+                <div class="game-title">A. Volkov <span class="vs">vs</span> M. Lindqvist <span class="you">You · White</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">C88</span>Ruy Lopez, Closed</span><span>Reykjavík Open · Round 6</span><span>8 Nov · 33 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">87</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:87%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res l">0</span>
+              <div class="game-main">
+                <div class="game-title">D. Okafor <span class="vs">vs</span> A. Volkov <span class="you">You · Black</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">B22</span>Sicilian, Alapin</span><span>Club Championship · Round 4</span><span>7 Nov · 51 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">79</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:79%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res d">½</span>
+              <div class="game-main">
+                <div class="game-title">A. Volkov <span class="vs">vs</span> E. Nakamura <span class="you">You · White</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">C50</span>Italian Game</span><span>Online rapid</span><span>6 Nov · 62 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">91</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:91%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res w">1</span>
+              <div class="game-main">
+                <div class="game-title">A. Volkov <span class="vs">vs</span> P. Novak <span class="you">You · White</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">B12</span>Caro-Kann, Advance</span><span>Open de Paris · Round 4</span><span>5 Nov · 36 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">84</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:84%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res w">1</span>
+              <div class="game-main">
+                <div class="game-title">A. Volkov <span class="vs">vs</span> J. Weber <span class="you">You · White</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">D02</span>London System</span><span>Club Championship · Round 3</span><span>4 Nov · 38 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">88</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:88%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res d">½</span>
+              <div class="game-main">
+                <div class="game-title">L. Chen <span class="vs">vs</span> A. Volkov <span class="you">You · Black</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">A30</span>English, Symmetrical</span><span>Open de Paris · Round 3</span><span>3 Nov · 48 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">80</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:80%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res w">1</span>
+              <div class="game-main">
+                <div class="game-title">S. Marchetti <span class="vs">vs</span> A. Volkov <span class="you">You · Black</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">B33</span>Sicilian, Sveshnikov</span><span>Open de Paris · Round 2</span><span>2 Nov · 44 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">83</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:83%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+            <div class="game-row">
+              <span class="res l">0</span>
+              <div class="game-main">
+                <div class="game-title">A. Volkov <span class="vs">vs</span> K. Sørensen <span class="you">You · White</span></div>
+                <div class="game-meta"><span class="op"><span class="eco">A45</span>Indian Game</span><span>Open de Paris · Round 1</span><span>1 Nov · 29 moves</span></div>
+              </div>
+              <div class="acc-box">
+                <div><div class="acc-num">72</div><div class="acc-label">Accuracy</div></div>
+                <span class="acc-meter"><i style="height:72%"></i></span>
+              </div>
+              <span class="row-chev"><svg class="i"><use href="#i-chev"/></svg></span>
+            </div>
+          </div>
+          <div class="list-foot"><span>Showing 8 of 171 games</span><span class="spacer"></span><a href="#library">Clear filters</a></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     GAME REVIEW
+     =================================================================== -->
+<section class="screen theme-dark" id="review">
+  <div class="app" data-nav="review">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Study <span class="sep">/</span> <span class="quiet">Game review</span></p>
+          <h1>Volkov — Lindqvist</h1>
+          <p class="page-sub">
+            <span>Reykjavík Open 2026 · Round 6</span><span class="sep"></span><span>8 Nov 2026</span>
+            <span class="sep"></span><span class="eco">C88</span><span>Ruy Lopez, Closed</span>
+            <span class="sep"></span><span style="display:inline-flex;align-items:center;gap:5px;color:var(--brass)"><svg class="i i-sm"><use href="#i-check"/></svg>Review complete</span>
+          </p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost"><svg class="i"><use href="#i-chev" style="transform:rotate(180deg);transform-origin:center"/></svg>All reviews</button>
+          <button class="btn"><svg class="i"><use href="#i-download"/></svg>Export PGN</button>
+        </div>
+      </header>
+
+      <div class="review-grid">
+        <div class="review-left">
+          <div class="board-shell">
+            <div class="pstrip top">
+              <span class="avatar">AV</span><span class="name">A. Volkov</span><span class="rating">2612</span>
+              <span class="tag-side"><span class="pdot w"></span>White</span>
+            </div>
+            <div class="board-row">
+              <div class="eval-col">
+                <div class="eval-num">+0.26</div>
+                <div class="eval-bar"><span class="fill" style="height:53.5%"></span><span class="mid"></span></div>
+              </div>
+              <div class="board" data-fen="r2qr1k1/1b1n1pbp/p1pp1np1/1p1Pp3/4P3/1PP2NNP/P1B2PP1/R1BQR1K1 w - - 0 17" data-last="c7c6" data-arrows="c6d5"></div>
+            </div>
+            <div class="pstrip bottom">
+              <span class="avatar">ML</span><span class="name">M. Lindqvist</span><span class="rating">2588</span>
+              <span class="tag-side"><span class="pdot b"></span>Black</span>
+            </div>
+          </div>
+
+          <div class="graph-card">
+            <div class="graph-head">
+              <span class="t">Evaluation</span>
+              <span class="now">16…c6 · +0.26</span>
+            </div>
+            <svg class="graph" viewBox="0 0 520 80" preserveAspectRatio="none">
+              <rect x="0" y="0" width="520" height="80" fill="var(--graph-bg)"></rect>
+              <line x1="0" y1="40" x2="520" y2="40" stroke="var(--brass)" stroke-width="1" stroke-dasharray="3 4" opacity="0.35"></line>
+              <path d="M0,48 C24,46 40,42 62,44 C86,47 100,56 124,54 C148,52 162,40 186,40 C210,40 224,33 248,32 C272,31 286,38 310,36 C334,34 348,47 372,45 C396,43 410,31 434,33 C458,35 472,41 496,38 C508,37 514,37 520,37 L520,80 L0,80 Z" fill="var(--brass)" opacity="0.16"></path>
+              <path d="M0,48 C24,46 40,42 62,44 C86,47 100,56 124,54 C148,52 162,40 186,40 C210,40 224,33 248,32 C272,31 286,38 310,36 C334,34 348,47 372,45 C396,43 410,31 434,33 C458,35 472,41 496,38 C508,37 514,37 520,37" fill="none" stroke="var(--brass)" stroke-width="1.6"></path>
+              <line x1="504" y1="0" x2="504" y2="80" stroke="var(--text2)" stroke-width="1" opacity="0.35"></line>
+              <circle cx="372" cy="45" r="3.2" fill="var(--cls-mistake)" stroke="var(--graph-bg)" stroke-width="1.4"></circle>
+              <circle cx="496" cy="38" r="3.6" fill="var(--brass)" stroke="var(--graph-bg)" stroke-width="1.5"></circle>
+              <circle cx="504" cy="38" r="2.2" fill="var(--text2)"></circle>
+            </svg>
+          </div>
+
+          <div class="move-strip">
+            <button class="icon-btn"><svg class="i"><use href="#i-prev"/></svg></button>
+            <div class="pairs">
+              <span class="pair"><span class="n">14.</span>Ng3<span class="b">g6</span></span>
+              <span class="pair"><span class="n">15.</span>b3<span class="b">Bg7</span></span>
+              <span class="pair cur"><span class="n">16.</span>d5<span class="b">c6 ?!</span></span>
+            </div>
+            <button class="icon-btn"><svg class="i"><use href="#i-next"/></svg></button>
+            <span class="spacer"></span>
+            <span style="color:var(--dim);font-size:10px">16 / 33</span>
+            <span class="more">All moves <svg class="i"><use href="#i-chev"/></svg></span>
+          </div>
+        </div>
+
+        <div class="review-right">
+          <div class="card acc-card">
+            <div class="card-head">
+              <span class="card-title">Accuracy</span>
+              <span class="right"><span class="badge brass">Both sides</span></span>
+            </div>
+            <div class="card-body">
+              <div class="acc-top">
+                <div class="acc-big">87.4<small style="margin-left:5px">W</small></div>
+                <div class="acc-who"><span class="name">White</span><span class="sub">A. Volkov</span></div>
+                <span class="acc-divider">/</span>
+                <div class="acc-big" style="color:var(--text2)">79.1<small style="margin-left:5px">B</small></div>
+                <div class="acc-who"><span class="name">Black</span><span class="sub">M. Lindqvist</span></div>
+                <span class="acc-delta">+8.3</span>
+              </div>
+              <div class="acc-bar">
+                <span class="mine"></span><span class="theirs"></span>
+                <span class="txt">87.4% decision quality<span class="r">79.1%</span></span>
+              </div>
+              <div class="mix-row">
+                <span class="seg" style="width:34%;background:var(--cls-best)"></span>
+                <span class="seg" style="width:14%;background:var(--cls-excellent)"></span>
+                <span class="seg" style="width:25%;background:var(--cls-good)"></span>
+                <span class="seg" style="width:13%;background:var(--cls-inaccuracy)"></span>
+                <span class="seg" style="width:9%;background:var(--cls-mistake)"></span>
+                <span class="seg" style="width:5%;background:var(--cls-blunder)"></span>
+                <span class="legend">26 best · 4 mistakes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card move-card">
+            <div class="class-row">
+              <span class="cls-badge">Inaccuracy ?!</span>
+              <span class="san">16…c6</span>
+              <span class="move-eval"><span class="was">+0.00</span><span>→</span><span class="now">+0.26</span></span>
+            </div>
+            <div class="move-body">
+              <p class="explain">Releasing the tension too early gives White a free hand in the centre. The c6 pawn now blocks the b7 bishop’s own diagonal, which was the whole point of the Breyer set-up.</p>
+              <div class="best-line"><span class="lab">Better was</span><b>16…cxd5 17.cxd5 Nc5 18.Bb2 Rc8 19.Re2</b> — Black keeps the b-file closed and the knight heads to e6 or a4.</div>
+              <div class="move-actions">
+                <button class="btn btn-primary btn-sm"><svg class="i"><use href="#i-refresh"/></svg>Retry this move</button>
+                <button class="btn btn-sm"><svg class="i"><use href="#i-eye"/></svg>Show best</button>
+                <button class="icon-btn" style="margin-left:auto;border-color:var(--line)"><svg class="i"><use href="#i-notes"/></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Turning points</span>
+              <span class="right">3 to review</span>
+            </div>
+            <div class="card-body" style="padding:4px 0 6px">
+              <div class="tp-row"><span class="tp-no">22…</span><span class="tp-san">Ne4</span><span class="cls-badge" style="--cls-inaccuracy:var(--cls-mistake);border-color:color-mix(in srgb,var(--cls-mistake) 40%,transparent);background:color-mix(in srgb,var(--cls-mistake) 12%,transparent);color:var(--cls-mistake)">Mistake</span><span class="tp-eval">−0.4 → −1.1</span><span class="tp-go"><svg class="i"><use href="#i-chev"/></svg></span></div>
+              <div class="tp-row"><span class="tp-no">27…</span><span class="tp-san">Qb6</span><span class="cls-badge" style="--cls-inaccuracy:var(--cls-blunder);border-color:color-mix(in srgb,var(--cls-blunder) 40%,transparent);background:color-mix(in srgb,var(--cls-blunder) 12%,transparent);color:var(--cls-blunder)">Blunder</span><span class="tp-eval">−0.9 → −2.3</span><span class="tp-go"><svg class="i"><use href="#i-chev"/></svg></span></div>
+              <div class="tp-row"><span class="tp-no">31…</span><span class="tp-san">h6</span><span class="cls-badge" style="--cls-inaccuracy:var(--cls-mistake);border-color:color-mix(in srgb,var(--cls-mistake) 40%,transparent);background:color-mix(in srgb,var(--cls-mistake) 12%,transparent);color:var(--cls-mistake)">Mistake</span><span class="tp-eval">−1.2 → −1.8</span><span class="tp-go"><svg class="i"><use href="#i-chev"/></svg></span></div>
+            </div>
+          </div>
+
+          <div class="review-keys">
+            <span><kbd class="key">N</kbd> next mistake</span>
+            <span><kbd class="key">P</kbd> previous</span>
+            <span><kbd class="key">F</kbd> flip</span>
+            <span class="spacer"></span>
+            <span>Reviewed with Stockfish 19</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     ENDGAMES
+     =================================================================== -->
+<section class="screen theme-dark" id="endgames">
+  <div class="app" data-nav="endgames">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Train <span class="sep">/</span> <span class="quiet">Endgames</span></p>
+          <h1>Endgames</h1>
+          <p class="page-sub"><span>20 positions judged exactly by the Syzygy tablebases</span><span class="sep"></span><span>Spaced repetition after 1, 3 and 7 days</span></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost"><svg class="i"><use href="#i-info"/></svg>How it works</button>
+        </div>
+      </header>
+
+      <div class="hero">
+        <div class="ring" style="--p:35%"><span class="n">7<small>of 20</small></span></div>
+        <div class="hero-main">
+          <p class="eyebrow">Today’s study <span class="sep">/</span> <span class="quiet">12 min</span></p>
+          <h2>Endgame syllabus</h2>
+          <p>Next review · <span style="color:var(--text2)">Lucena: building a bridge</span>, in 2 days.</p>
+        </div>
+        <div class="hero-metrics">
+          <div class="hero-metric"><span class="v" style="color:var(--brass)">3</span><span class="l">Due today</span></div>
+          <div class="hero-metric"><span class="v">9</span><span class="l">Practised</span></div>
+          <div class="hero-metric"><span class="v">7</span><span class="l">Mastered</span></div>
+        </div>
+        <button class="btn btn-primary"><svg class="i"><use href="#i-play"/></svg>Start session</button>
+      </div>
+
+      <div class="group-head">
+        <h2>Basic mates</h2><span class="count">2 of 5 mastered</span><span class="line"></span><a href="#endgames">5 lessons</a>
+      </div>
+      <div class="lesson-grid">
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/8/4k3/8/8/8/3QK3 w - - 0 1" data-coords="false" data-orient="white"></div>
+              <span class="goal">Win</span><span class="ribbon"><svg class="i" style="width:9px;height:9px"><use href="#i-check"/></svg>Mastered</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Queen and king against king</div>
+            <div class="lesson-meta"><span>White to win</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span><span class="mastered">Mastered</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/8/4k3/8/8/8/R3K3 w - - 0 1" data-coords="false"></div>
+              <span class="goal">Win</span><span class="ribbon"><svg class="i" style="width:9px;height:9px"><use href="#i-check"/></svg>Mastered</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Rook and king against king</div>
+            <div class="lesson-meta"><span>White to win</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="mastered">Mastered</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/8/8/8/8/8/k1K2Q2 w - - 0 1" data-coords="false"></div>
+              <span class="goal">Win</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Mate, not stalemate</div>
+            <div class="lesson-meta"><span>White to win</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="next">Next in 3 days</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1" data-coords="false"></div>
+              <span class="goal">Win</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Two bishops</div>
+            <div class="lesson-meta"><span>White to win</span><span>·</span><span>Intermediate</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span><span class="due"><span class="d"></span>Due today</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/8/4k3/8/8/8/1N2KB2 w - - 0 1" data-coords="false"></div>
+              <span class="goal">Win</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Bishop and knight</div>
+            <div class="lesson-meta"><span>White to win</span><span>·</span><span>Advanced</span></div>
+            <div class="lesson-status"><span class="sdots"><i></i><i></i><i></i><i></i><i></i></span><span class="next">Not started</span></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="group-head">
+        <h2>King and pawn</h2><span class="count">2 of 6 mastered</span><span class="line"></span><a href="#endgames">See all 6</a>
+      </div>
+      <div class="lesson-grid">
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/3k4/8/3K4/8/3P4/8 w - - 0 1" data-coords="false"></div>
+              <span class="goal">Win</span><span class="ribbon"><svg class="i" style="width:9px;height:9px"><use href="#i-check"/></svg>Mastered</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Key squares</div>
+            <div class="lesson-meta"><span>White to win</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span><span class="mastered">Mastered</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/8/3k4/8/3PK3/8/8/8 b - - 0 1" data-coords="false"></div>
+              <span class="goal draw">Draw</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Opposition: defend</div>
+            <div class="lesson-meta"><span>Black to draw</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span><span class="due"><span class="d"></span>Due today</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="7k/8/8/8/p7/8/8/4K3 w - - 0 1" data-coords="false"></div>
+              <span class="goal draw">Draw</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">The rule of the square</div>
+            <div class="lesson-meta"><span>White to draw</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i></i><i></i><i></i><i></i><i></i></span><span class="next">Not started</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="7K/8/k1P5/7p/8/8/8/8 w - - 0 1" data-coords="false"></div>
+              <span class="goal draw">Draw</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">Chasing two hares</div>
+            <div class="lesson-meta"><span>White to draw</span><span>·</span><span>Intermediate</span></div>
+            <div class="lesson-status"><span class="sdots"><i></i><i></i><i></i><i></i><i></i></span><span class="next">Not started</span></div>
+          </div>
+        </article>
+        <article class="lesson">
+          <div class="lesson-top">
+            <div class="mini">
+              <div class="board" data-fen="8/k7/8/P7/8/1K6/8/8 b - - 0 1" data-coords="false" data-orient="black"></div>
+              <span class="goal draw">Draw</span>
+            </div>
+          </div>
+          <div class="lesson-body">
+            <div class="lesson-title">The rook pawn</div>
+            <div class="lesson-meta"><span>Black to draw</span><span>·</span><span>Basic</span></div>
+            <div class="lesson-status"><span class="sdots"><i class="f"></i><i></i><i></i><i></i><i></i></span><span class="due"><span class="d"></span>Due today</span></div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     PRACTICE
+     =================================================================== -->
+<section class="screen theme-dark" id="practice">
+  <div class="app" data-nav="practice">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Train <span class="sep">/</span> <span class="quiet">Practice</span></p>
+          <h1>Practice</h1>
+          <p class="page-sub"><span>Play at your level, solve positions from your own games, drill your openings.</span></p>
+        </div>
+        <div class="actions"><a class="btn btn-ghost" href="#library"><svg class="i"><use href="#i-library"/></svg>View library</a></div>
+      </header>
+
+      <div class="tabs">
+        <a class="tab on" href="#practice">Play the engine</a>
+        <a class="tab" href="#practice">Puzzles from your games <span class="n">12</span></a>
+        <a class="tab" href="#practice">Opening repertoire <span class="n">48</span></a>
+      </div>
+
+      <div class="practice-grid">
+        <div class="setup-stack">
+        <div class="card setup-card">
+          <h2 class="setup-title">New game against Stockfish</h2>
+          <p class="setup-sub">Set the table before you begin. You can leave at any point.</p>
+
+          <div class="section-label">You play</div>
+          <div class="side-cards">
+            <div class="side-card cg-wrap on">
+              <span class="piece-icon"><piece class="king white"></piece></span>
+              <div><div class="t">White</div><div class="s">First move</div></div>
+              <span class="radio"></span>
+            </div>
+            <div class="side-card cg-wrap">
+              <span class="piece-icon"><piece class="king black"></piece></span>
+              <div><div class="t">Black</div><div class="s">Second move</div></div>
+              <span class="radio"></span>
+            </div>
+          </div>
+
+          <div class="section-label">Strength</div>
+          <div class="ladder">
+            <div class="rung"><span class="radio"></span><span class="lvl">Full strength</span><span class="right"><span class="elo">Stockfish 19</span><span class="bars"><i></i><i></i><i></i></span></span></div>
+            <div class="rung"><span class="radio"></span><span class="lvl">Master</span><span class="right"><span class="elo">about 2400</span><span class="bars"><i></i><i></i><i></i></span></span></div>
+            <div class="rung"><span class="radio"></span><span class="lvl">Expert</span><span class="right"><span class="elo">about 2100</span><span class="bars"><i></i><i></i><i></i></span></span></div>
+            <div class="rung on"><span class="radio"></span><span class="lvl">Strong club</span><span class="right"><span class="elo">about 1850</span><span class="bars"><i></i><i></i><i></i></span></span></div>
+            <div class="rung"><span class="radio"></span><span class="lvl">Club player</span><span class="right"><span class="elo">about 1600</span><span class="bars"><i></i><i></i><i></i></span></span></div>
+          </div>
+
+          <div class="section-label">Start from</div>
+          <div style="display:flex;gap:7px;margin-bottom:17px">
+            <span class="chip on">The starting position</span>
+            <span class="chip">Position on the analysis board</span>
+          </div>
+
+          <div class="start-row">
+            <button class="btn btn-primary" style="height:40px;padding:0 18px"><svg class="i"><use href="#i-play"/></svg>Start the game</button>
+            <span class="start-note">Stockfish’s rating limiter is calibrated against human play at long time controls.</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Recent games</span>
+            <span class="right">Against the engine</span>
+          </div>
+          <div>
+            <div class="recent-row"><span class="res w">1</span><span class="who">vs Stockfish · 1850</span><span class="meta">32 moves · 2 Nov</span><span class="acc">86</span></div>
+            <div class="recent-row"><span class="res l">0</span><span class="who">vs Stockfish · 1600</span><span class="meta">44 moves · 1 Nov</span><span class="acc">71</span></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="preview-col">
+          <div class="preview-frame">
+            <div class="mini-board-big">
+              <div class="board" data-fen="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" data-last="" data-coords="true"></div>
+            </div>
+            <p class="preview-cap">You play <b>White</b> against Stockfish rated about <b>1850</b>, from the starting position.</p>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:14px;width:100%;max-width:420px">
+            <div class="stat" style="flex:1"><div class="label">This week</div><div class="value" style="font-size:24px">6 <small>games</small></div><div class="foot"><span style="color:var(--success)">4 won</span><span>·</span><span>2 lost</span></div></div>
+            <div class="stat" style="flex:1"><div class="label">Puzzles due</div><div class="value" style="font-size:24px">8</div><div class="foot"><span class="muted">from your last 3 reviews</span></div></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     NOTES
+     =================================================================== -->
+<section class="screen theme-dark" id="notes">
+  <div class="app" data-nav="notes">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Study <span class="sep">/</span> <span class="quiet">Notes</span></p>
+          <h1>Notes</h1>
+          <p class="page-sub"><span>18 notes</span><span class="sep"></span><span>6 pinned</span><span class="sep"></span><span>4 tags</span><span class="sep"></span><span>Search finds word beginnings</span></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost"><svg class="i"><use href="#i-download"/></svg>Export</button>
+          <button class="btn btn-primary"><svg class="i"><use href="#i-plus"/></svg>New note</button>
+        </div>
+      </header>
+
+      <div class="notes-grid">
+        <div class="card notes-list-card">
+          <div class="notes-search">
+            <div class="field"><svg class="i i-sm"><use href="#i-search"/></svg><span class="grow placeholder">Search notes</span><kbd>⌘F</kbd></div>
+          </div>
+          <div class="note-tags">
+            <span class="chip on">All</span><span class="chip">Openings</span><span class="chip">Endgames</span><span class="chip">Tournaments</span><span class="chip">Positions</span>
+          </div>
+          <div class="note-rows">
+            <div class="note-row on">
+              <div class="title"><svg class="i"><use href="#i-pin"/></svg>Breyer: the knight’s route</div>
+              <div class="snippet">The Breyer is not about hiding the knight — it is about delaying it until the centre declares itself.</div>
+              <div class="meta"><span class="tag">Ruy Lopez</span><span>12 Nov</span></div>
+            </div>
+            <div class="note-row">
+              <div class="title"><svg class="i"><use href="#i-pin"/></svg>Reykjavík prep — round 6</div>
+              <div class="snippet">Lindqvist has played 3…a6 in every game this year. Prepare the closed centre and the f8–g7 route.</div>
+              <div class="meta"><span class="tag">Tournament</span><span>10 Nov</span></div>
+            </div>
+            <div class="note-row">
+              <div class="title">Lucena: building a bridge</div>
+              <div class="snippet">Cut the king off on the long side, then use the rook to shield the pawn from checks one rank at a time.</div>
+              <div class="meta"><span class="tag">Endgame</span><span>8 Nov</span></div>
+            </div>
+            <div class="note-row">
+              <div class="title">Sveshnikov: the d5 hole</div>
+              <div class="snippet">After …e5 and …f5, the knight on c6 is a spectator. Plant the knight on d5 before Black gets …Ne7.</div>
+              <div class="meta"><span class="tag">Opening</span><span>6 Nov</span></div>
+            </div>
+            <div class="note-row">
+              <div class="title">Blunder check: 22…Ne4</div>
+              <div class="snippet">I saw the tactic but not the zwischenzug. Slow down when the queen and rook share a file.</div>
+              <div class="meta"><span class="tag">Position</span><span>2 Nov</span></div>
+            </div>
+            <div class="note-row">
+              <div class="title">Notes from the club</div>
+              <div class="snippet">Ask about the Reykjavík schedule and who else is playing. Bring the laptop for opening prep.</div>
+              <div class="meta"><span class="tag">General</span><span>28 Oct</span></div>
+            </div>
+          </div>
+          <div class="list-foot"><span>6 of 18 notes</span><span class="spacer"></span><a href="#notes">Search all</a></div>
+        </div>
+
+        <article class="note-sheet">
+          <div class="note-head">
+            <div class="kicker"><span class="pin">●</span>Pinned <span>·</span> Position note <span>·</span> Updated 12 Nov 2026</div>
+            <h2>Breyer: the knight’s route</h2>
+            <div class="row">
+              <span class="chip on">Read</span><span class="chip">Write</span>
+              <span class="spacer"></span>
+              <span class="badge brass">Ruy Lopez</span>
+              <button class="icon-btn" style="border-color:var(--line)"><svg class="i"><use href="#i-pin"/></svg></button>
+              <button class="icon-btn"><svg class="i"><use href="#i-trash"/></svg></button>
+              <button class="icon-btn"><svg class="i"><use href="#i-dots"/></svg></button>
+            </div>
+          </div>
+
+          <div class="note-body">
+            <div class="note-prose">
+              <p class="lead">The Breyer is not about hiding the knight. It is about delaying it until the centre declares itself.</p>
+              <p>With the pawns on d6 and e5, the knight has no future on c6. The route <b>c6–b8–d7–f8–g7</b> looks slow, but every move answers a real threat: the e5 pawn, the b-file, and the diagonal of the c8 bishop.</p>
+              <h3>Why f8–g7 works</h3>
+              <p>The king covers the light squares while the bishop on b7 watches e4. If White plays d5, the game changes character: the centre closes, and the knight becomes a defensive piece first and a counter-attacking piece second.</p>
+              <blockquote>Keep the b7 bishop on its long diagonal for as long as the e4 pawn is a target.</blockquote>
+              <ul>
+                <li>Meet <b>d4–d5</b> with <b>…c6</b> only when the b7 bishop can be rerouted.</li>
+                <li>The knight belongs on g7 before the queen commits to the kingside.</li>
+                <li>If White locks the centre, play on the b-file before touching the kingside.</li>
+              </ul>
+              <p>In the Reykjavík game, <b>16…c6</b> released the tension a move too early. The note is here so the next time the position arrives, the plan is already clear.</p>
+            </div>
+          </div>
+
+          <div class="note-foot">
+            <div class="board" data-fen="r2qr1k1/1b1n1pbp/p1pp1np1/1p1Pp3/2P1P3/1P3NNP/P1B2PP1/R1BQR1K1 b - - 0 17" data-last="c3c4" data-coords="false"></div>
+            <div class="cap"><b>After 17. c4</b>Volkov — Lindqvist · Round 6<br>33 plies · note appears on this position</div>
+            <div class="links">
+              <a href="#analysis"><svg class="i" style="width:13px;height:13px"><use href="#i-board"/></svg>Open on board</a>
+              <a href="#prep"><svg class="i" style="width:13px;height:13px"><use href="#i-prep"/></svg>Reykjavík Open 2026</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     TOURNAMENT PREP
+     =================================================================== -->
+<section class="screen theme-dark" id="prep">
+  <div class="app" data-nav="prep">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Train <span class="sep">/</span> <span class="quiet">Tournament prep</span></p>
+          <h1>Tournament prep</h1>
+          <p class="page-sub"><span>One event in focus</span><span class="sep"></span><span>3 rounds left</span><span class="sep"></span><span>Prep is saved with the tournament</span></p>
+        </div>
+        <div class="actions">
+          <button class="btn btn-ghost"><svg class="i"><use href="#i-calendar"/></svg>All tournaments</button>
+          <button class="btn btn-primary"><svg class="i"><use href="#i-plus"/></svg>New tournament</button>
+        </div>
+      </header>
+
+      <div class="prep-grid">
+        <div class="prep-left">
+          <div class="ticket">
+            <div class="ticket-top">
+              <div>
+                <p class="eyebrow">In focus <span class="sep">/</span> <span class="quiet">12–18 Nov 2026</span></p>
+                <h2>Reykjavík Open 2026</h2>
+                <p class="where">Harpa, Reykjavík · 9 rounds · 90+30</p>
+              </div>
+              <div class="ticket-side">
+                <div class="score"><span class="n">4½</span><span class="l">points<br>from 6</span></div>
+                <div class="countdown"><b>Tomorrow</b>Round 7 · 15:00</div>
+              </div>
+            </div>
+            <div class="progress-row">
+              <span class="lbl">Round 7 of 9</span>
+              <span class="segbar"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="next"></i><i></i><i></i></span>
+              <span class="lbl" style="color:var(--brass)">3 left</span>
+            </div>
+          </div>
+
+          <div class="card round-card">
+            <div class="card-head">
+              <span class="card-title">Rounds</span>
+              <span class="right">6 played · 3 left</span>
+            </div>
+            <div class="round-row next">
+              <span class="round-no">07</span>
+              <div class="round-main">
+                <div class="who">M. Lindqvist <span class="pill">Black</span><span class="pill">2588</span></div>
+                <div class="plan">Expect Ruy Lopez · 3 prepared lines · note attached</div>
+              </div>
+              <div class="round-side"><span class="mini-tag">Tomorrow</span><svg class="i" style="color:var(--dim);width:14px;height:14px"><use href="#i-chev"/></svg></div>
+            </div>
+            <div class="round-row">
+              <span class="round-no">06</span>
+              <div class="round-main">
+                <div class="who">D. Okafor <span class="pill">White</span></div>
+                <div class="plan">Sicilian, Alapin · reviewed · 2 mistakes to drill</div>
+              </div>
+              <span class="round-res w">1</span>
+            </div>
+            <div class="round-row">
+              <span class="round-no">05</span>
+              <div class="round-main">
+                <div class="who">E. Nakamura <span class="pill">Black</span></div>
+                <div class="plan">Italian Game · 62 moves · accuracy 91</div>
+              </div>
+              <span class="round-res d">½</span>
+            </div>
+            <div class="round-row">
+              <span class="round-no">04</span>
+              <div class="round-main">
+                <div class="who">J. Weber <span class="pill">White</span></div>
+                <div class="plan">London System · 38 moves · accuracy 88</div>
+              </div>
+              <span class="round-res w">1</span>
+            </div>
+            <div class="round-row">
+              <span class="round-no">03</span>
+              <div class="round-main">
+                <div class="who">L. Chen <span class="pill">Black</span></div>
+                <div class="plan">English, Symmetrical · 48 moves</div>
+              </div>
+              <span class="round-res l">0</span>
+            </div>
+            <div class="round-row">
+              <span class="round-no">02</span>
+              <div class="round-main">
+                <div class="who">T. Bakker <span class="pill">White</span></div>
+                <div class="plan">Caro-Kann, Advance · 36 moves</div>
+              </div>
+              <span class="round-res w">1</span>
+            </div>
+            <div class="round-row">
+              <span class="round-no">01</span>
+              <div class="round-main">
+                <div class="who">P. Novak <span class="pill">Black</span></div>
+                <div class="plan">Queen's Gambit, Declined · 41 moves</div>
+              </div>
+              <span class="round-res d">½</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Tournament notes</span>
+              <span class="right">2 notes</span>
+            </div>
+            <div class="card-body" style="padding-top:10px;padding-bottom:11px">
+              <p style="margin:0 0 6px;font-family:var(--font-read);font-size:12.5px;line-height:1.5;color:var(--text2)">“The c6 break keeps arriving a move too early. Slow down while the centre is still fluid.”</p>
+              <div style="color:var(--dim);font-size:9.5px">Round 6 · 8 Nov 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prep-right">
+          <div class="card checklist-card">
+            <div class="card-head">
+              <span class="card-title">Checklist</span>
+              <span class="right">3 of 6</span>
+            </div>
+            <div class="card-body">
+              <div class="check-item done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Review round 6 game<span class="when">8 Nov</span></div>
+              <div class="check-item done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Build a line vs Lindqvist<span class="when">10 Nov</span></div>
+              <div class="check-item done"><span class="box"><svg class="i"><use href="#i-check"/></svg></span>Drill Lucena positions<span class="when">11 Nov</span></div>
+              <div class="check-item"><span class="box"></span>Drill the d-pawn ending<span class="when">Today</span></div>
+              <div class="check-item"><span class="box"></span>Pack board and clock<span class="when">Tonight</span></div>
+              <div class="check-item"><span class="box"></span>Sleep before 23:00<span class="when">Tonight</span></div>
+            </div>
+          </div>
+
+          <div class="card scout-card">
+            <div class="card-head">
+              <span class="card-title">Scouting</span>
+              <span class="right">Round 7</span>
+            </div>
+            <div class="card-body">
+              <div class="scout-name">
+                <span class="avatar">ML</span>
+                <div><div class="n">M. Lindqvist</div><div class="r">2588 · Sweden · 34 games</div></div>
+              </div>
+              <div class="scout-label">With White</div>
+              <div class="scout-line"><span class="nm">Ruy Lopez</span><span class="bar"><i style="width:46%"></i></span><span class="pc">46%</span></div>
+              <div class="scout-line"><span class="nm">Italian Game</span><span class="bar"><i style="width:21%"></i></span><span class="pc">21%</span></div>
+              <div class="scout-line"><span class="nm">Scotch Game</span><span class="bar"><i style="width:12%"></i></span><span class="pc">12%</span></div>
+              <div class="scout-label">With Black</div>
+              <div class="scout-line"><span class="nm">Sicilian Defence</span><span class="bar"><i style="width:38%"></i></span><span class="pc">38%</span></div>
+              <div class="scout-line"><span class="nm">Caro-Kann</span><span class="bar"><i style="width:22%"></i></span><span class="pc">22%</span></div>
+              <button class="btn btn-sm" style="width:100%;margin-top:12px"><svg class="i"><use href="#i-download"/></svg>Download their games</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     SETTINGS
+     =================================================================== -->
+<section class="screen theme-dark" id="settings">
+  <div class="app" data-nav="settings">
+    <main class="main">
+      <header class="masthead">
+        <div>
+          <p class="eyebrow">Timur <span class="sep">/</span> <span class="quiet">Settings</span></p>
+          <h1>Settings</h1>
+          <p class="page-sub"><span>Stored in <span style="color:var(--text2)">data/timur.db</span>, together with your games</span><span class="sep"></span><span>Changes save immediately</span></p>
+        </div>
+        <div class="actions"><span class="badge live"><span class="dot"></span>All changes saved</span></div>
+      </header>
+
+      <div class="settings-layout">
+        <nav class="settings-nav">
+          <div class="item"><svg class="i i-sm"><use href="#i-people"/></svg>You</div>
+          <div class="item on"><svg class="i i-sm"><use href="#i-grid"/></svg>Appearance</div>
+          <div class="item"><svg class="i i-sm"><use href="#i-review"/></svg>Game review</div>
+          <div class="item"><svg class="i i-sm"><use href="#i-settings"/></svg>Engine</div>
+          <div class="item"><svg class="i i-sm"><use href="#i-endgame"/></svg>Tablebases<span class="n">290</span></div>
+          <div class="item"><svg class="i i-sm"><use href="#i-link"/></svg>Internet</div>
+          <div class="item"><svg class="i i-sm"><use href="#i-save"/></svg>Backups</div>
+        </nav>
+
+        <div class="settings-content">
+          <div class="card span2 appearance-card">
+            <div class="card-head">
+              <span class="card-title">Appearance</span>
+              <span class="right">Applies instantly · saved with the rest of your settings</span>
+            </div>
+            <div class="appearance-body">
+              <div class="ap-block">
+                <div class="ap-label">Mode</div>
+                <div class="ap-modes">
+                  <button type="button" class="ap-mode on" data-theme-mode="dark"><div class="prev dark"></div><div class="lbl">Dark<svg class="i"><use href="#i-check"/></svg></div></button>
+                  <button type="button" class="ap-mode" data-theme-mode="light"><div class="prev light"></div><div class="lbl">Light<svg class="i"><use href="#i-check"/></svg></div></button>
+                  <button type="button" class="ap-mode" data-theme-mode="system"><div class="prev system"></div><div class="lbl">System<svg class="i"><use href="#i-check"/></svg></div></button>
+                </div>
+              </div>
+              <div class="ap-block">
+                <div class="ap-label">Accent</div>
+                <div class="ap-swatches">
+                  <button class="ap-swatch" data-accent-swatch="brass" style="--sw:#D2A54E"><i></i>Brass</button>
+                  <button class="ap-swatch" data-accent-swatch="ember" style="--sw:#E2874B"><i></i>Ember</button>
+                  <button class="ap-swatch" data-accent-swatch="amethyst" style="--sw:#B79ADE"><i></i>Amethyst</button>
+                  <button class="ap-swatch" data-accent-swatch="cobalt" style="--sw:#7C8FE8"><i></i>Cobalt</button>
+                </div>
+                <p class="ap-help">Brass is the house default. The room and the board stay; the fittings change.</p>
+              </div>
+              <div class="ap-block">
+                <div class="ap-label">Board</div>
+                <div class="ap-boards">
+                  <button type="button" class="ap-board" data-board-swatch="walnut"><i style="--b1:#EDE4D1;--b2:#A17A55"></i>Walnut</button>
+                  <button type="button" class="ap-board" data-board-swatch="slate"><i style="--b1:#E9E3D5;--b2:#7D8EA0"></i>Slate</button>
+                  <button type="button" class="ap-board" data-board-swatch="moss"><i style="--b1:#EDE6D3;--b2:#6F7F63"></i>Moss</button>
+                  <button type="button" class="ap-board" data-board-swatch="rosewood"><i style="--b1:#F0E3D2;--b2:#8E5E55"></i>Rosewood</button>
+                </div>
+                <p class="ap-help">The pieces and the frame never change.</p>
+              </div>
+              <div class="ap-preview">
+                <div class="ap-label">Preview</div>
+                <div class="ap-preview-body">
+                  <div class="board" data-fen="8/8/8/4k3/8/8/8/3QK3 w - - 0 1" data-coords="false"></div>
+                  <div class="ap-preview-info">
+                    <span class="badge brass" data-accent-name>Brass</span>
+                    <div class="big-eval">+0.26</div>
+                    <button class="btn btn-primary"><svg class="i"><use href="#i-spark"/></svg>Review</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">You</span></div>
+            <div class="set-body">
+              <div class="set-field">
+                <label class="set-label">Your names as they appear in PGN files</label>
+                <div class="set-input">A. Volkov, volkov_ontheboard <span class="right">2 names</span></div>
+                <p class="set-help">Timur uses these to know which side you played. Separate names with commas.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Game review</span></div>
+            <div class="set-body">
+              <div class="set-field" style="display:flex;align-items:center;gap:10px">
+                <label class="set-label" style="flex:1;margin:0">Default depth</label>
+                <div class="set-input" style="width:168px">Standard · 18 <svg class="i" style="margin-left:auto;width:13px;height:13px;color:var(--dim)"><use href="#i-chevd"/></svg></div>
+              </div>
+              <div class="set-field">
+                <label class="set-label">Label a move when it lowers the win chance by</label>
+                <div style="display:flex;gap:6px">
+                  <div class="set-input" style="flex:1">Inacc. <b style="margin-left:auto">5</b></div>
+                  <div class="set-input" style="flex:1">Mistake <b style="margin-left:auto">10</b></div>
+                  <div class="set-input" style="flex:1">Blunder <b style="margin-left:auto">15</b></div>
+                </div>
+                <p class="set-help">Percentage points. The defaults are the same cut-offs lichess uses.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Engine</span><span class="right">Stockfish 19</span></div>
+            <div class="set-body">
+              <div class="thread-row"><span class="nm">Analysis board</span><span class="bar"><i style="width:66%"></i></span><span class="v">8 threads</span></div>
+              <div class="thread-row"><span class="nm">Game review</span><span class="bar"><i style="width:33%"></i></span><span class="v">4 threads</span></div>
+              <div class="thread-row"><span class="nm">Trainer</span><span class="bar"><i style="width:17%"></i></span><span class="v">2 threads</span></div>
+              <div style="display:flex;gap:6px;margin-top:10px">
+                <div class="set-input" style="flex:1">Hash <b style="margin-left:auto">1024 MB</b></div>
+                <div class="set-input" style="flex:1">Threads <b style="margin-left:auto">8</b></div>
+              </div>
+              <p class="set-help">This Mac has 12 cores. Keep the review engine below the board so reviews never slow analysis.</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><span class="card-title">Tablebases</span></div>
+            <div class="set-body">
+              <div class="status-line"><span class="ok"></span><span><b>290 files</b> · every position up to 5 pieces</span></div>
+              <div class="status-line"><span class="ok"></span><span><b>data/syzygy</b> · checked on start</span></div>
+              <button class="btn btn-sm" style="margin-top:4px"><svg class="i"><use href="#i-refresh"/></svg>Check again</button>
+            </div>
+          </div>
+
+          <div class="card span2">
+            <div class="card-head"><span class="card-title">Backups</span><span class="right">30 kept</span></div>
+            <div class="set-body">
+              <div class="status-line"><span class="ok"></span><span>Automatic daily backup · <b>today, 08:12</b></span></div>
+              <div style="display:flex;gap:6px;margin-top:8px">
+                <button class="btn btn-sm btn-primary">Back up now</button>
+                <button class="btn btn-sm"><svg class="i"><use href="#i-download"/></svg>Download</button>
+                <button class="btn btn-sm"><svg class="i"><use href="#i-upload"/></svg>Restore</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<!-- ===================================================================
+     MOBILE
+     =================================================================== -->
+<section class="screen theme-dark mobile-screen" id="mobile">
+  <div class="app">
+    <div class="mobile-top">
+      <img src="assets/logo-mark.png" alt="">
+      <span class="t">Timur</span>
+      <span class="right">
+        <button class="icon-btn"><svg class="i"><use href="#i-search"/></svg></button>
+        <button class="icon-btn"><svg class="i"><use href="#i-menu"/></svg></button>
+      </span>
+    </div>
+    <div class="mobile-main">
+      <div class="mobile-page-head">
+        <div>
+          <p class="eyebrow">Study <span class="sep">/</span> <span class="quiet">Analysis</span></p>
+          <h1>Analysis</h1>
+          <p class="page-sub"><span class="eco">C88</span><span>Ruy Lopez, Closed</span></p>
+        </div>
+        <button class="btn btn-primary btn-sm"><svg class="i"><use href="#i-spark"/></svg>Review</button>
+      </div>
+
+      <div class="board-shell mobile-board-shell">
+        <div class="pstrip top">
+          <span class="avatar">AV</span><span class="name">A. Volkov</span><span class="rating">2612</span>
+          <span class="tag-side"><span class="pdot w"></span>White</span>
+        </div>
+        <div class="board-row">
+          <div class="eval-col">
+            <div class="eval-num">+0.26</div>
+            <div class="eval-bar"><span class="fill" style="height:53.5%"></span><span class="mid"></span></div>
+          </div>
+          <div class="board" data-fen="r2qr1k1/1b1n1pbp/p1pp1np1/1p1Pp3/2P1P3/1P3NNP/P1B2PP1/R1BQR1K1 b - - 0 17" data-last="c3c4" data-arrows="e5d4"></div>
+        </div>
+        <div class="pstrip bottom">
+          <span class="avatar">ML</span><span class="name">M. Lindqvist</span><span class="rating">2588</span>
+          <span class="tag-side"><span class="pdot b"></span>Black <span class="turn"></span>To move</span>
+        </div>
+      </div>
+
+      <div class="mobile-toolbar">
+        <button class="tool"><svg class="i"><use href="#i-flip"/></svg><span>Flip</span></button>
+        <button class="tool"><svg class="i"><use href="#i-prev"/></svg><span>Prev</span></button>
+        <button class="tool"><svg class="i"><use href="#i-next"/></svg><span>Next</span></button>
+        <button class="tool"><svg class="i"><use href="#i-edit"/></svg><span>Set up</span></button>
+        <button class="tool"><svg class="i"><use href="#i-save"/></svg><span>Save</span></button>
+      </div>
+
+      <div class="mobile-engine">
+        <div class="row1">
+          <div class="be">+0.26</div>
+          <div class="words"><b>White is slightly better</b>Depth 28 of 36 · Stockfish 19</div>
+          <span class="badge live" style="margin-left:auto"><span class="dot"></span>Live</span>
+        </div>
+        <div class="lines" style="padding:4px 0 0;border-top:0;margin-top:6px">
+          <div class="line best"><span class="ev">+0.26</span><div class="pv"><b>17…exd4</b> 18.Nxd4 Nc5 19.Bb2</div></div>
+          <div class="line"><span class="ev">+0.19</span><div class="pv"><b>17…cxd5</b> 18.cxd5 Nc5 19.Bb2</div></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mobile-bottom">
+      <span class="mobile-tab on"><svg class="i"><use href="#i-board"/></svg>Analysis</span>
+      <span class="mobile-tab"><svg class="i"><use href="#i-review"/></svg>Review</span>
+      <span class="mobile-fab"><svg class="i"><use href="#i-plus"/></svg></span>
+      <span class="mobile-tab"><svg class="i"><use href="#i-library"/></svg>Library</span>
+      <span class="mobile-tab"><svg class="i"><use href="#i-menu"/></svg>More</span>
+    </nav>
+  </div>
+</section>
+
+<!-- ===================================================================
+     DESIGN SYSTEM
+     =================================================================== -->
+<section class="screen theme-dark sheet-screen" id="system">
+  <header class="sys-head">
+    <div>
+      <p class="eyebrow">Timur <span class="sep">/</span> <span class="quiet">Visual system</span></p>
+      <h1>The Study</h1>
+      <p>An espresso-dark room, ivory paper and brass fittings. The board is the hero; colour only appears when it means something: brass for focus and progress, sage for the engine, amber and clay for mistakes.</p>
+    </div>
+    <div style="text-align:right;color:var(--muted);font-size:11px;line-height:1.8">
+      <div>Timur · redesign proposal</div>
+      <div>v1 · November 2026</div>
+      <div style="color:var(--brass)">dark first · light mirrored · 4 accents · 4 boards</div>
+    </div>
+  </header>
+
+  <div class="sys-grid">
+    <div class="sys-block">
+      <h3>Colour <span>warm ink, paper, brass; state colours stay semantic</span></h3>
+      <div class="swatches">
+        <div class="sw"><div class="chipc" style="background:#0f0d0b"></div><div class="lbl"><b>Room</b><span>#0F0D0B</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#14110e"></div><div class="lbl"><b>Recess</b><span>#14110E</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#191512"></div><div class="lbl"><b>Panel</b><span>#191512</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#211c17"></div><div class="lbl"><b>Raised</b><span>#211C17</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#2a231c"></div><div class="lbl"><b>Hover</b><span>#2A231C</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#332b23"></div><div class="lbl"><b>Hairline</b><span>#332B23</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#f1eadd"></div><div class="lbl"><b>Ivory</b><span>#F1EADD</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#c3b7a5"></div><div class="lbl"><b>Ink 2</b><span>#C3B7A5</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#d2a54e"></div><div class="lbl"><b>Brass</b><span>#D2A54E</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#edcb82"></div><div class="lbl"><b>Brass lit</b><span>#EDCB82</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#92ab8e"></div><div class="lbl"><b>Sage</b><span>#92AB8E</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#db6e5d"></div><div class="lbl"><b>Clay</b><span>#DB6E5D</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#ede4d1"></div><div class="lbl"><b>Board light</b><span>#EDE4D1</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#a17a55"></div><div class="lbl"><b>Walnut</b><span>#A17A55</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#eee7d8"></div><div class="lbl"><b>Paper (light)</b><span>#EEE7D8</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#fcf8ef"></div><div class="lbl"><b>Card (light)</b><span>#FCF8EF</span></div></div>
+      </div>
+      <div style="margin-top:14px" class="swatches">
+        <div class="sw"><div class="chipc" style="background:#62b184"></div><div class="lbl"><b>Best</b><span>#62B184</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#9ba79c"></div><div class="lbl"><b>Good</b><span>#9BA79C</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#6fa8c9"></div><div class="lbl"><b>Inaccuracy</b><span>#6FA8C9</span></div></div>
+        <div class="sw"><div class="chipc" style="background:#d9a03c"></div><div class="lbl"><b>Mistake</b><span>#D9A03C</span></div></div>
+      </div>
+      <div class="pill-note" style="margin-top:14px"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-info"/></svg><span><b>Contrast:</b> body text 12.1:1, secondary 7.3:1, brass text 6.4:1 on panel. Brass is never used for small body text on the room colour.</span></div>
+    </div>
+
+    <div class="sys-block">
+      <h3>Type <span>three voices: engraved headings, legible UI, printed notes</span></h3>
+      <div class="type-spec">
+        <div class="type-row"><span class="meta">Display · 33/34<br>Archivo 660 · 92%</span><span class="sample type-display">Analysis board</span></div>
+        <div class="type-row"><span class="meta">Section · 20<br>Archivo 640 · 94%</span><span class="sample type-h2">Endgame syllabus</span></div>
+        <div class="type-row"><span class="meta">UI body · 15/23<br>Atkinson 400</span><span class="sample type-body">Every move is labelled from how much it lowered your chance of winning.</span></div>
+        <div class="type-row"><span class="meta">Reading · 15.5/24<br>Iowan Old Style</span><span class="sample type-read">“The knight goes to f8 and g7. Keep the bishop aimed at e4.”</span></div>
+        <div class="type-row"><span class="meta">Numerals · 40<br>Archivo 660 tabular</span><span class="sample type-num">87.4 &nbsp; +0.26 &nbsp; 171</span></div>
+        <div class="type-row"><span class="meta">Eyebrow · 9.5<br>Archivo 650 · 17%</span><span class="sample" style="font-family:var(--font-display);font-stretch:100%;font-size:10px;font-weight:650;letter-spacing:.17em;text-transform:uppercase;color:var(--brass)">Study / Analysis</span></div>
+      </div>
+      <div class="pill-note" style="margin-top:16px"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-info"/></svg><span><b>Spacing:</b> 4 · 8 · 12 · 16 · 24 · 32 · 48. Panels sit on a 24px rhythm; a page uses 32px gutters.</span></div>
+    </div>
+
+    <div class="sys-block">
+      <h3>Controls <span>one height per job; brass only for the primary action</span></h3>
+      <div class="controls-demo">
+        <button class="btn btn-primary"><svg class="i"><use href="#i-plus"/></svg>Primary</button>
+        <button class="btn">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-sm">Small</button>
+        <button class="icon-btn" style="border-color:var(--line);background:var(--surface2)"><svg class="i"><use href="#i-dots"/></svg></button>
+        <span class="chip on">Chip on</span><span class="chip">Chip</span>
+        <span class="switch"></span>
+        <span class="badge live"><span class="dot"></span>Live</span>
+        <span class="badge brass">Due today</span>
+      </div>
+      <div class="controls-demo" style="margin-top:10px">
+        <div class="field" style="width:220px"><svg class="i i-sm"><use href="#i-search"/></svg><span class="grow placeholder">Search your library</span></div>
+        <span class="select">Both colours <svg class="i"><use href="#i-chevd"/></svg></span>
+        <span class="select">Any result <svg class="i"><use href="#i-chevd"/></svg></span>
+      </div>
+      <div style="margin-top:18px" class="cls-list">
+        <div class="cls-row"><span class="dotc" style="--c:var(--cls-best)"></span><span style="width:62px">Best</span><span class="bar"><i style="width:82%;--c:var(--cls-best)"></i></span><span class="n">26</span></div>
+        <div class="cls-row"><span class="dotc" style="--c:var(--cls-excellent)"></span><span style="width:62px">Excellent</span><span class="bar"><i style="width:44%;--c:var(--cls-excellent)"></i></span><span class="n">14</span></div>
+        <div class="cls-row"><span class="dotc" style="--c:var(--cls-good)"></span><span style="width:62px">Good</span><span class="bar"><i style="width:62%;--c:var(--cls-good)"></i></span><span class="n">20</span></div>
+        <div class="cls-row"><span class="dotc" style="--c:var(--cls-inaccuracy)"></span><span style="width:62px">Inaccuracy</span><span class="bar"><i style="width:18%;--c:var(--cls-inaccuracy)"></i></span><span class="n">6</span></div>
+        <div class="cls-row"><span class="dotc" style="--c:var(--cls-mistake)"></span><span style="width:62px">Mistake</span><span class="bar"><i style="width:12%;--c:var(--cls-mistake)"></i></span><span class="n">4</span></div>
+        <div class="cls-row"><span class="dotc" style="--c:var(--cls-blunder)"></span><span style="width:62px">Blunder</span><span class="bar"><i style="width:5%;--c:var(--cls-blunder)"></i></span><span class="n">1</span></div>
+      </div>
+    </div>
+
+    <div class="sys-block">
+      <h3>Navigation &amp; state <span>a quiet rail; the current place is brass, never a filled block</span></h3>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:9px;background:var(--surface)">
+        <div class="nav-item on" style="height:34px"><svg class="i"><use href="#i-board"/></svg><span>Analysis</span><span class="nav-badge">3</span></div>
+        <div class="nav-item" style="height:34px"><svg class="i"><use href="#i-review"/></svg><span>Game review</span></div>
+        <div class="nav-item" style="height:34px"><svg class="i"><use href="#i-library"/></svg><span>Library</span><span class="nav-badge neutral">171</span></div>
+      </div>
+      <div class="engine-card" style="margin-top:12px">
+        <div class="engine-top"><span class="dot"></span>Stockfish 19</div>
+        <div class="engine-meta">8 threads · 1 GB hash</div>
+        <div class="engine-bars"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="radius-demo" style="margin-top:16px">
+        <div style="border-radius:6px">6</div><div style="border-radius:9px">9</div><div style="border-radius:14px">14</div><div style="border-radius:99px">pill</div>
+      </div>
+      <div class="pill-note" style="margin-top:14px"><svg class="i i-sm" style="color:var(--sage)"><use href="#i-info"/></svg><span><b>Elevation</b> is a warm shadow plus a 1px inset highlight. No glows on content, no gradients on text.</span></div>
+    </div>
+
+    <div class="sys-block">
+      <h3>The board <span>ivory and walnut, framed like an object</span></h3>
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <div class="board-shell" style="width:250px;padding:9px 10px 8px;border-radius:12px">
+          <div class="pstrip top" style="height:24px;margin-left:20px;margin-bottom:5px"><span class="avatar" style="width:19px;height:19px;font-size:7px">AV</span><span class="name" style="font-size:10px">A. Volkov</span><span class="rating" style="font-size:9px">2612</span></div>
+          <div class="board-row" style="gap:7px">
+            <div class="eval-col" style="width:12px"><div class="eval-num" style="width:26px;font-size:8px">+0.26</div><div class="eval-bar" style="width:7px"><span class="fill" style="height:53.5%"></span><span class="mid"></span></div></div>
+            <div class="board" style="width:196px;height:196px" data-fen="r2qr1k1/1b1n1pbp/p1pp1np1/1p1Pp3/2P1P3/1P3NNP/P1B2PP1/R1BQR1K1 b - - 0 17" data-last="c3c4" data-arrows="e5d4"></div>
+          </div>
+          <div class="pstrip bottom" style="height:24px;margin-left:20px;margin-top:5px"><span class="avatar" style="width:19px;height:19px;font-size:7px">ML</span><span class="name" style="font-size:10px">M. Lindqvist</span><span class="rating" style="font-size:9px">2588</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div class="pill-note"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-info"/></svg><span><b>Last move</b> brass wash at 30%</span></div>
+          <div class="pill-note"><svg class="i i-sm" style="color:var(--sage)"><use href="#i-arrow-ur"/></svg><span><b>Best line</b> sage arrow, 82%</span></div>
+          <div class="pill-note"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-info"/></svg><span><b>Coordinates</b> 9.5px, inside the square</span></div>
+          <div class="pill-note"><svg class="i i-sm" style="color:var(--text2)"><use href="#i-info"/></svg><span><b>Eval ribbon</b> 9px, brass midline</span></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;align-items:center;gap:10px">
+        <span class="badge" style="height:26px">Light theme</span>
+        <div class="swatch-row">
+          <span class="sw" style="width:42px"><span class="chipc" style="display:block;height:26px;background:#eee7d8"></span></span>
+          <span class="sw" style="width:42px"><span class="chipc" style="display:block;height:26px;background:#fcf8ef"></span></span>
+          <span class="sw" style="width:42px"><span class="chipc" style="display:block;height:26px;background:#dbcfb9"></span></span>
+          <span class="sw" style="width:42px"><span class="chipc" style="display:block;height:26px;background:#7e5c16"></span></span>
+          <span class="sw" style="width:42px"><span class="chipc" style="display:block;height:26px;background:#221c15"></span></span>
+        </div>
+        <span style="color:var(--dim);font-size:10px">paper, card, rule, brass, ink</span>
+      </div>
+    </div>
+
+    <div class="sys-block">
+      <h3>Layout <span>a 12-column stage, a 236px rail, 24px rhythm</span></h3>
+      <div style="border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface)">
+        <div style="display:flex;gap:4px;height:54px">
+          <div style="width:64px;background:var(--surface3);border-radius:4px;display:grid;place-items:center;font-size:8px;color:var(--muted)">rail</div>
+          <div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px">
+            <div style="grid-column:span 8;background:var(--brass-soft);border:1px solid var(--brass-line);border-radius:4px;display:grid;place-items:center;font-size:8px;color:var(--brass)">board · 8 cols</div>
+            <div style="grid-column:span 4;background:var(--surface3);border-radius:4px;display:grid;place-items:center;font-size:8px;color:var(--muted)">inspector · 4</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:4px">
+          <div style="width:64px"></div>
+          <div style="flex:1;display:grid;grid-template-columns:repeat(12,1fr);gap:4px">
+            <div style="grid-column:span 3;height:18px;background:var(--surface3);border-radius:3px"></div>
+            <div style="grid-column:span 6;height:18px;background:var(--surface3);border-radius:3px"></div>
+            <div style="grid-column:span 3;height:18px;background:var(--surface3);border-radius:3px"></div>
+          </div>
+        </div>
+      </div>
+      <div class="pill-note" style="margin-top:12px"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-info"/></svg><span><b>Breakpoints:</b> 1500 · third preview column · 1180 · icon rail · 900 · board stacks · 760 · bottom navigation.</span></div>
+      <div class="pill-note" style="margin-top:8px"><svg class="i i-sm" style="color:var(--brass)"><use href="#i-info"/></svg><span><b>Motion:</b> 120ms controls, 200ms panels, 240ms page entrance, all removed under reduced motion.</span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Compose the shared rail, then make sure only the requested screen is shown.
+  (function () {
+    document.querySelectorAll('.app[data-nav]').forEach(function (app) {
+      var tpl = document.getElementById('tpl-rail');
+      var rail = tpl.content.cloneNode(true);
+      var active = app.getAttribute('data-nav');
+      rail.querySelectorAll('.nav-item').forEach(function (a) {
+        if (a.getAttribute('data-nav') === active) a.classList.add('on');
+      });
+      app.insertBefore(rail, app.firstChild);
+    });
+  })();
+</script>
+</body>
+</html>

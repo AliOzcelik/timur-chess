@@ -4,6 +4,11 @@
 #                     then open the analysis board with the coach in the browser
 #   ./start.sh dev    for working on the code: auto-reloading UI on :5173, server on :8000
 #
+# This script installs nothing. Set up once, by hand:
+#   python3 -m venv backend/.venv
+#   backend/.venv/bin/pip install -r backend/requirements.lock.txt
+#   (cd frontend && npm ci)
+#
 # Settings (optional environment variables):
 #   PORT=8010 ./start.sh          use another port
 #   STOCKFISH_PATH=/path/to/sf    use a specific Stockfish binary
@@ -25,26 +30,19 @@ if [ -z "${STOCKFISH_PATH:-}" ] && ! command -v stockfish >/dev/null 2>&1 && [ !
   fail "Stockfish is not installed. Install it with: brew install stockfish"
 fi
 
-# 2. Python environment (created on the first run)
+# 2. Python environment: the one in backend/.venv, set up by hand
 VENV="$ROOT/backend/.venv"
-if [ ! -x "$VENV/bin/python" ]; then
-  say "Creating the Python environment (first run only)..."
-  python3 -m venv "$VENV" || fail "Could not create a Python environment. Is python3 installed?"
-fi
-STAMP="$VENV/.requirements-installed"
-if [ ! -f "$STAMP" ] || [ "$ROOT/backend/requirements.txt" -nt "$STAMP" ]; then
-  say "Installing Python packages..."
-  "$VENV/bin/pip" install --quiet --upgrade pip
-  "$VENV/bin/pip" install --quiet -r "$ROOT/backend/requirements.txt"
-  touch "$STAMP"
+if [ ! -x "$VENV/bin/python" ] || [ ! -x "$VENV/bin/uvicorn" ]; then
+  fail "No Python environment with the packages in backend/.venv. Create it with:
+  python3 -m venv backend/.venv
+  backend/.venv/bin/pip install -r backend/requirements.lock.txt"
 fi
 
-# 3. Web interface packages
+# 3. Web interface packages, installed by hand
 FRONT="$ROOT/frontend"
 command -v npm >/dev/null 2>&1 || fail "Node.js is not installed. Install it with: brew install node"
-if [ ! -d "$FRONT/node_modules" ] || [ "$FRONT/package-lock.json" -nt "$FRONT/node_modules/.package-lock.json" ]; then
-  say "Installing web packages..."
-  (cd "$FRONT" && npm install --silent)
+if [ ! -d "$FRONT/node_modules" ]; then
+  fail "The web packages are not installed. Install them with: (cd frontend && npm ci)"
 fi
 
 if lsof -nP -iTCP:"$PORT" -sTCP:LISTEN >/dev/null 2>&1; then

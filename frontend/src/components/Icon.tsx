@@ -27,6 +27,8 @@ const ICONS: Record<string, string> = {
   "arrow-ur": "<path d=\"M7 17L17 7M9 7h8v8\"/>",
   "dots": "<circle cx=\"6\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"18\" cy=\"12\" r=\"1.4\" fill=\"currentColor\" stroke=\"none\"/>",
   "pin": "<path d=\"M9 3.5h6l-1 6 3 3V15H7v-2.5l3-3zM12 15v5.5\"/>",
+  "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6\"/>",
+  "moon": "<path d=\"M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z\"/>",
   "trash": "<path d=\"M4 7h16M9.5 7V4.5h5V7M6 7l1 13h10l1-13\"/>",
   "calendar": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"/>",
   "clock": "<circle cx=\"12\" cy=\"12\" r=\"8.2\"/><path d=\"M12 7.5V12l3 2\"/>",

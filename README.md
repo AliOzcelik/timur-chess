@@ -51,17 +51,35 @@ If you don't have Homebrew, see https://brew.sh.
 
 ## Install and run
 
-The project lives in the `timur` folder. Open Terminal and run:
+The project lives in the `timur` folder. Open Terminal and go there:
 
 ```bash
 cd ~/Desktop/timur
 ```
 
+Set up once: create the Python environment in `backend/.venv` and install the Python and web packages.
+
+```bash
+python3 -m venv backend/.venv
+```
+
+```bash
+backend/.venv/bin/pip install -r backend/requirements.lock.txt
+```
+
+```bash
+(cd frontend && npm ci)
+```
+
+`backend/requirements.lock.txt` pins every package to a tested version. `backend/requirements.txt` lists only the packages Timur uses directly, if you'd rather take the newest versions.
+
+Then start Timur:
+
 ```bash
 ./start.sh
 ```
 
-The first start takes about a minute. It creates a Python environment, installs the packages and builds the web interface. Later starts take a few seconds.
+`start.sh` installs nothing: it uses `backend/.venv` and `frontend/node_modules` as they are, and says what to run if either is missing. It builds the web interface on the first start and whenever its files change, which takes a few seconds.
 
 It also starts [Ollama](https://ollama.com) for the AI coach if it isn't running yet, and loads the coach's model in the background so the first answer is quick. If Ollama or the model is missing, it says how to install it, and the rest of Timur works as usual.
 

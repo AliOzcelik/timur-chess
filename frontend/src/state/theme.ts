@@ -10,12 +10,16 @@ export interface Appearance {
   board: BoardPalette
 }
 
-/** 'system' follows macOS; 'dark' and 'light' override it. Remembered locally so the page doesn't flash. */
+/** Dark is the default. 'system' is an older saved value and now means dark. */
+export function effectiveTheme(theme: Theme | undefined): 'dark' | 'light' {
+  return theme === 'light' ? 'light' : 'dark'
+}
+
+/** Sets data-theme on <html>. Remembered locally so the page doesn't flash on load. */
 export function applyTheme(theme: Theme): void {
-  const root = document.documentElement
-  if (theme === 'system') root.removeAttribute('data-theme')
-  else root.setAttribute('data-theme', theme)
-  saveJson(KEY, theme)
+  const t = effectiveTheme(theme)
+  document.documentElement.setAttribute('data-theme', t)
+  saveJson(KEY, t)
 }
 
 /** Theme, accent (the UI's attention colour) and board palette, applied as attributes on <html>. */
@@ -33,7 +37,7 @@ export function applyAppearance(a: Partial<Appearance>): void {
 
 export function loadAppearance(): Appearance {
   const saved = loadJson<Partial<Appearance>>(APPEARANCE_KEY, {})
-  return { theme: loadJson<Theme>(KEY, 'system'), accent: saved.accent ?? 'brass', board: saved.board ?? 'walnut' }
+  return { theme: effectiveTheme(loadJson<Theme>(KEY, 'dark')), accent: saved.accent ?? 'brass', board: saved.board ?? 'walnut' }
 }
 
 export function applySavedTheme(): void {

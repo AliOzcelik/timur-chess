@@ -23,7 +23,7 @@ def defaults() -> dict[str, Any]:
         "review_hash_mb": config.REVIEW_ENGINE.hash_mb,
         "default_profile": "standard",
         "thresholds": {"inaccuracy": 5.0, "mistake": 10.0, "blunder": 15.0},
-        "theme": "system",  # system | dark | light
+        "theme": "dark",  # dark | light ("system" is an older value, shown as dark)
         "accent": "brass",  # brass | ember | amethyst | cobalt: the UI's attention colour
         "board": "walnut",  # walnut | slate | moss | rosewood: the two square colours
         "allow_internet": False,  # only for downloading an opponent's public games

@@ -1,4 +1,4 @@
-/* Timur — "The Study": espresso room, ivory paper, brass fittings.
+/* Timur — "The Study": a black room with vivid fittings (dark, the default) or clean daylight (light).
    The board is the hero; the move list is a scoresheet; colour appears only when it means something.
    Tokens follow design/DESIGN.md. Old token names are kept as aliases at the end of :root. */
 
@@ -8,51 +8,51 @@
   --font-read: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
   --rail: 236px;
 
-  /* dark — "after hours" */
-  --bg: #0f0d0b;
-  --bg2: #14110e;
-  --surface: #191512;
-  --surface2: #211c17;
-  --surface3: #2a231c;
-  --line: #332b23;
-  --line2: #45392c;
-  --text: #f1eadd;
-  --text2: #c3b7a5;
-  --muted: #968b7c;
-  --dim: #6e6458;
-  --brass: #d2a54e;
-  --brass-hi: #edcb82;
-  --brass-soft: color-mix(in srgb, var(--brass) 13%, transparent);
-  --brass-line: color-mix(in srgb, var(--brass) 30%, transparent);
-  --on-brass: #1b1509;
-  --hi: rgba(255, 255, 255, 0.045);
-  --sage: #92ab8e;
-  --success: #6cb588;
-  --danger: #db6e5d;
-  --warn: #d9a03c;
-  --info: #74a9ba;
-  --board-light: #ede4d1;
-  --board-dark: #a17a55;
-  --board-coord-light: rgba(44, 32, 20, 0.62);
-  --board-coord-dark: rgba(250, 242, 227, 0.74);
-  --graph-bg: #14110e;
-  --glow: color-mix(in srgb, var(--brass) 7.5%, transparent);
-  --glow-2: color-mix(in srgb, var(--brass) 3.5%, transparent);
-  --grid-op: 0.07;
-  --shadow: 0 34px 64px -40px rgba(0, 0, 0, 0.9);
-  --card-grad: linear-gradient(180deg, #1d1814, #181410);
-  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --shell-grad: radial-gradient(120% 140% at 10% -20%, rgba(210, 165, 78, 0.09), transparent 55%), linear-gradient(165deg, #241d16, #17120e 62%);
-  --shell-border: rgba(210, 165, 78, 0.24);
-  --board-ring: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 4px #100d0a, 0 0 0 5px rgba(210, 165, 78, 0.2);
-  --cls-best: #62b184;
-  --cls-excellent: #85b79b;
-  --cls-good: #9ba79c;
-  --cls-inaccuracy: #6fa8c9;
-  --cls-mistake: #d9a03c;
-  --cls-blunder: #db6e5d;
-  --cls-forced: #8f928b;
-  --scrim: rgba(8, 6, 4, 0.6);
+  /* dark (default) — true black room, vivid fittings */
+  --bg: #050505;
+  --bg2: #0a0a0b;
+  --surface: #111113;
+  --surface2: #18181b;
+  --surface3: #212126;
+  --line: #26262c;
+  --line2: #36363f;
+  --text: #f6f5f2;
+  --text2: #cdcbc6;
+  --muted: #9c9a94;
+  --dim: #6c6a66;
+  --brass: #f7b52c;
+  --brass-hi: #ffd36a;
+  --brass-soft: color-mix(in srgb, var(--brass) 15%, transparent);
+  --brass-line: color-mix(in srgb, var(--brass) 38%, transparent);
+  --on-brass: #1a1100;
+  --hi: rgba(255, 255, 255, 0.05);
+  --sage: #7fd49a;
+  --success: #2fd47c;
+  --danger: #ff5a4e;
+  --warn: #ffae1f;
+  --info: #3db8ff;
+  --board-light: #f2dcb3;
+  --board-dark: #b97e48;
+  --board-coord-light: rgba(60, 36, 12, 0.66);
+  --board-coord-dark: rgba(255, 246, 228, 0.8);
+  --graph-bg: #0b0b0d;
+  --glow: color-mix(in srgb, var(--brass) 11%, transparent);
+  --glow-2: color-mix(in srgb, var(--info) 6%, transparent);
+  --grid-op: 0.09;
+  --shadow: 0 34px 64px -40px rgba(0, 0, 0, 0.95);
+  --card-grad: linear-gradient(180deg, #141416, #0e0e10);
+  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shell-grad: radial-gradient(120% 140% at 10% -20%, color-mix(in srgb, var(--brass) 14%, transparent), transparent 55%), linear-gradient(165deg, #1a1a1e, #0c0c0e 62%);
+  --shell-border: color-mix(in srgb, var(--brass) 32%, transparent);
+  --board-ring: 0 0 0 1px rgba(0, 0, 0, 0.7), 0 0 0 4px #0a0a0b, 0 0 0 5px color-mix(in srgb, var(--brass) 30%, transparent);
+  --cls-best: #22d17a;
+  --cls-excellent: #5ed6a0;
+  --cls-good: #9db8a6;
+  --cls-inaccuracy: #45b5ff;
+  --cls-mistake: #ffab1a;
+  --cls-blunder: #ff4f4f;
+  --cls-forced: #9a9d96;
+  --scrim: rgba(0, 0, 0, 0.66);
 
   /* old names, kept so older components follow the new palette */
   --ink: var(--bg);
@@ -64,8 +64,8 @@
   --bone: var(--text);
   --brass-strong: var(--brass-hi);
   --focus: var(--brass);
-  --bar-white: #f3ecdf;
-  --bar-black: #241d17;
+  --bar-white: #f7f5f0;
+  --bar-black: #1c1c20;
   --c-best: var(--cls-best);
   --c-excellent: var(--cls-excellent);
   --c-good: var(--cls-good);
@@ -78,63 +78,39 @@
   color-scheme: dark;
 }
 
-/* light — "daylight": the same room by day, not an inversion */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --bg: #eee7d8; --bg2: #f4eee1; --surface: #fcf8ef; --surface2: #f6f0e3; --surface3: #ece3d1;
-    --line: #dbcfb9; --line2: #c7b89f; --text: #221c15; --text2: #4e463a; --muted: #736858; --dim: #9b8f7c;
-    --brass: #7e5c16; --brass-hi: #86631b; --on-brass: #fbf6ea; --hi: rgba(255, 255, 255, 0.75);
-    --brass-soft: color-mix(in srgb, var(--brass) 10%, transparent);
-    --sage: #5e7d63; --success: #2f7d4f; --danger: #af4338; --warn: #96660a; --info: #2f6e83;
-    --board-coord-light: rgba(54, 38, 22, 0.58); --board-coord-dark: rgba(253, 246, 232, 0.78);
-    --graph-bg: #f8f2e6; --glow: rgba(255, 255, 255, 0.7); --glow-2: rgba(141, 105, 30, 0.05); --grid-op: 0.045;
-    --shadow: 0 30px 54px -38px rgba(72, 53, 28, 0.5); --card-grad: linear-gradient(180deg, #fdfaf3, #f8f2e6);
-    --inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-    --shell-grad: radial-gradient(120% 140% at 10% -20%, rgba(255, 255, 255, 0.6), transparent 55%), linear-gradient(165deg, #e6d7bd, #d6c3a2 62%);
-    --shell-border: color-mix(in srgb, var(--brass) 30%, var(--line));
-    --board-ring: 0 0 0 1px rgba(80, 58, 30, 0.5), 0 0 0 4px #efe6d4, 0 0 0 5px rgba(141, 105, 30, 0.22);
-    --cls-best: #2c7f4c; --cls-excellent: #4b8f66; --cls-good: #62766a; --cls-inaccuracy: #2578a7;
-    --cls-mistake: #a66b00; --cls-blunder: #b03a30; --cls-forced: #7c7f76;
-    --bar-black: #3a3026; --scrim: rgba(60, 45, 25, 0.35);
-    color-scheme: light;
-  }
-}
+/* light — clean daylight: neutral white, saturated but readable fittings */
 :root[data-theme='light'] {
-  --bg: #eee7d8; --bg2: #f4eee1; --surface: #fcf8ef; --surface2: #f6f0e3; --surface3: #ece3d1;
-  --line: #dbcfb9; --line2: #c7b89f; --text: #221c15; --text2: #4e463a; --muted: #736858; --dim: #9b8f7c;
-  --brass: #7e5c16; --brass-hi: #86631b; --on-brass: #fbf6ea; --hi: rgba(255, 255, 255, 0.75);
-  --brass-soft: color-mix(in srgb, var(--brass) 10%, transparent);
-  --sage: #5e7d63; --success: #2f7d4f; --danger: #af4338; --warn: #96660a; --info: #2f6e83;
-  --board-coord-light: rgba(54, 38, 22, 0.58); --board-coord-dark: rgba(253, 246, 232, 0.78);
-  --graph-bg: #f8f2e6; --glow: rgba(255, 255, 255, 0.7); --glow-2: rgba(141, 105, 30, 0.05); --grid-op: 0.045;
-  --shadow: 0 30px 54px -38px rgba(72, 53, 28, 0.5); --card-grad: linear-gradient(180deg, #fdfaf3, #f8f2e6);
-  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  --shell-grad: radial-gradient(120% 140% at 10% -20%, rgba(255, 255, 255, 0.6), transparent 55%), linear-gradient(165deg, #e6d7bd, #d6c3a2 62%);
+  --bg: #f3f3f6; --bg2: #fafafc; --surface: #ffffff; --surface2: #f5f5f8; --surface3: #eaeaf0;
+  --line: #e1e1e8; --line2: #cdcdd7; --text: #131318; --text2: #3b3b46; --muted: #686875; --dim: #9898a4;
+  --brass: #b87700; --brass-hi: #c98600; --on-brass: #ffffff; --hi: rgba(255, 255, 255, 0.8);
+  --brass-soft: color-mix(in srgb, var(--brass) 11%, transparent);
+  --brass-line: color-mix(in srgb, var(--brass) 34%, transparent);
+  --sage: #2e9a5c; --success: #0f9d55; --danger: #e0322a; --warn: #b87000; --info: #0a7fd0;
+  --board-coord-light: rgba(60, 36, 12, 0.6); --board-coord-dark: rgba(255, 248, 234, 0.85);
+  --graph-bg: #f7f7fa; --glow: color-mix(in srgb, var(--brass) 8%, transparent); --glow-2: color-mix(in srgb, var(--info) 6%, transparent); --grid-op: 0.06;
+  --shadow: 0 30px 54px -38px rgba(20, 20, 40, 0.35); --card-grad: linear-gradient(180deg, #ffffff, #f8f8fb);
+  --inset: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --shell-grad: radial-gradient(120% 140% at 10% -20%, color-mix(in srgb, var(--brass) 10%, #ffffff), transparent 55%), linear-gradient(165deg, #ececf2, #dcdce5 62%);
   --shell-border: color-mix(in srgb, var(--brass) 30%, var(--line));
-  --board-ring: 0 0 0 1px rgba(80, 58, 30, 0.5), 0 0 0 4px #efe6d4, 0 0 0 5px rgba(141, 105, 30, 0.22);
-  --cls-best: #2c7f4c; --cls-excellent: #4b8f66; --cls-good: #62766a; --cls-inaccuracy: #2578a7;
-  --cls-mistake: #a66b00; --cls-blunder: #b03a30; --cls-forced: #7c7f76;
-  --bar-black: #3a3026; --scrim: rgba(60, 45, 25, 0.35);
+  --board-ring: 0 0 0 1px rgba(20, 20, 30, 0.35), 0 0 0 4px #ffffff, 0 0 0 5px color-mix(in srgb, var(--brass) 30%, transparent);
+  --cls-best: #0fa356; --cls-excellent: #2cb37a; --cls-good: #5f7a6a; --cls-inaccuracy: #0b84d6;
+  --cls-mistake: #c97a00; --cls-blunder: #dc2f2f; --cls-forced: #7a7d77;
+  --bar-black: #26262c; --scrim: rgba(20, 20, 35, 0.32);
   color-scheme: light;
 }
 
 /* ---- accents: the fittings change, the room does not -------------------------------- */
-:root[data-accent='ember'] { --brass: #e2874b; --brass-hi: #f0a877; --on-brass: #1f1105; }
-:root[data-accent='amethyst'] { --brass: #b79ade; --brass-hi: #d2bdef; --on-brass: #1a1026; }
-:root[data-accent='cobalt'] { --brass: #7c8fe8; --brass-hi: #a3b1f2; --on-brass: #0a0f24; }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark'])[data-accent='ember'] { --brass: #9e5316; --brass-hi: #a95e1f; --on-brass: #fbf6ea; }
-  :root:not([data-theme='dark'])[data-accent='amethyst'] { --brass: #6a4b9c; --brass-hi: #7456a6; --on-brass: #fbf6ea; }
-  :root:not([data-theme='dark'])[data-accent='cobalt'] { --brass: #3b4e9e; --brass-hi: #4558a8; --on-brass: #fbf6ea; }
-}
-:root[data-theme='light'][data-accent='ember'] { --brass: #9e5316; --brass-hi: #a95e1f; --on-brass: #fbf6ea; }
-:root[data-theme='light'][data-accent='amethyst'] { --brass: #6a4b9c; --brass-hi: #7456a6; --on-brass: #fbf6ea; }
-:root[data-theme='light'][data-accent='cobalt'] { --brass: #3b4e9e; --brass-hi: #4558a8; --on-brass: #fbf6ea; }
+:root[data-accent='ember'] { --brass: #ff7538; --brass-hi: #ff9d6b; --on-brass: #1f0a00; }
+:root[data-accent='amethyst'] { --brass: #b688ff; --brass-hi: #d0b3ff; --on-brass: #170830; }
+:root[data-accent='cobalt'] { --brass: #5a85ff; --brass-hi: #8ea9ff; --on-brass: #050c26; }
+:root[data-theme='light'][data-accent='ember'] { --brass: #e0520f; --brass-hi: #ec5f1c; --on-brass: #ffffff; }
+:root[data-theme='light'][data-accent='amethyst'] { --brass: #7a3fe0; --brass-hi: #864ceb; --on-brass: #ffffff; }
+:root[data-theme='light'][data-accent='cobalt'] { --brass: #2a55e6; --brass-hi: #3762f0; --on-brass: #ffffff; }
 
 /* ---- board palettes: only the two square colours change ------------------------------ */
-:root[data-board='slate'] { --board-light: #e9e3d5; --board-dark: #7d8ea0; }
-:root[data-board='moss'] { --board-light: #ede6d3; --board-dark: #6f7f63; }
-:root[data-board='rosewood'] { --board-light: #f0e3d2; --board-dark: #8e5e55; }
+:root[data-board='slate'] { --board-light: #e4ebf2; --board-dark: #5c87b4; }
+:root[data-board='moss'] { --board-light: #eeeed2; --board-dark: #6e9e4f; }
+:root[data-board='rosewood'] { --board-light: #f5e0cf; --board-dark: #b0574a; }
 
 /* ---- base ---------------------------------------------------------------------------- */
 
@@ -227,10 +203,7 @@ svg.i { flex: none; }
     color-mix(in srgb, var(--bg) 88%, var(--surface));
   overflow-y: auto;
 }
-:root[data-theme='light'] .rail { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 42%), var(--bg); }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) .rail { background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 42%), var(--bg); }
-}
+:root[data-theme='light'] .rail { background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), transparent 42%), var(--bg); }
 
 .brand {
   display: flex;
@@ -321,6 +294,8 @@ svg.i { flex: none; }
   transition: background 0.12s ease-out, color 0.12s ease-out;
 }
 .nav-item svg { color: var(--muted); flex: none; }
+button.nav-item { width: 100%; border: 0; background: transparent; cursor: pointer; text-align: left; }
+.theme-toggle:hover svg { color: var(--brass); }
 .nav-item:hover { background: var(--surface2); color: var(--text); }
 .nav-item[aria-current='page'] {
   background: linear-gradient(90deg, var(--brass-soft), color-mix(in srgb, var(--surface2) 82%, transparent));

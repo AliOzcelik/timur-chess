@@ -14,7 +14,7 @@ import { ReviewPage } from './pages/ReviewPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { engineClient, useEngine } from './state/engine'
 import { useHealth } from './state/health'
-import { applyAppearance } from './state/theme'
+import { applyAppearance, effectiveTheme, loadAppearance } from './state/theme'
 import { api } from './lib/api'
 import { CommandPalette } from './components/CommandPalette'
 import { Toasts } from './components/Toasts'
@@ -34,6 +34,28 @@ const TRAIN = [
 
 function hashText(mb: number): string {
   return mb >= 1024 ? `${mb / 1024} GB` : `${mb} MB`
+}
+
+/** Flips between dark and light, applies it at once and saves it with the settings. */
+function ThemeToggle() {
+  const saved = useHealth((s) => s.health?.settings?.theme)
+  const refresh = useHealth((s) => s.refresh)
+  const [theme, setTheme] = useState(() => effectiveTheme(saved ?? loadAppearance().theme))
+  useEffect(() => {
+    if (saved) setTheme(effectiveTheme(saved))
+  }, [saved])
+  const next = theme === 'dark' ? 'light' : 'dark'
+  const flip = () => {
+    setTheme(next)
+    applyAppearance({ theme: next })
+    api.saveSettings({ theme: next }).then(refresh, () => {})
+  }
+  return (
+    <button type="button" className="nav-item theme-toggle" onClick={flip} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}>
+      <Icon name={theme === 'dark' ? 'sun' : 'moon'} size={17} />
+      <span>{theme === 'dark' ? 'Light theme' : 'Dark theme'}</span>
+    </button>
+  )
 }
 
 function EngineStatus() {
@@ -201,6 +223,7 @@ export function App() {
         </div>
         <div className="rail-foot">
           <NavLink item={{ id: 'settings', label: 'Settings', icon: 'settings' }} section={section} />
+          <ThemeToggle />
           <EngineStatus />
         </div>
       </nav>

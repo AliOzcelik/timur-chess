@@ -1,0 +1,70 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "frontend-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "dev"
+      ],
+      "port": 5173
+    },
+    {
+      "name": "timur-api-design",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd backend && TIMUR_DATA_DIR=/private/tmp/claude-501/-Users-desidero--claude-spares-spare-gr8jR4/e00c1a6e-10a8-460e-af5b-928c5287c7b9/scratchpad/data exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --reload"
+      ],
+      "port": 8010
+    },
+    {
+      "name": "timur-ui-design",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd frontend && TIMUR_BACKEND=http://127.0.0.1:8010 exec npx vite --port 5180 --strictPort"
+      ],
+      "port": 5180
+    },
+    {
+      "name": "timur-api-coach",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd backend && TIMUR_DATA_DIR=/private/tmp/claude-501/-Users-desidero-Desktop-timur/64d657a9-ec90-4a32-95b0-7a7b8f194758/scratchpad/chat exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8011"
+      ],
+      "port": 8011
+    },
+    {
+      "name": "timur-ui-coach",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd frontend && TIMUR_BACKEND=http://127.0.0.1:8011 exec npx vite --port 5181 --strictPort"
+      ],
+      "port": 5181
+    },
+    {
+      "name": "timur-api-theme",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd backend && TIMUR_DATA_DIR=/private/tmp/claude-501/s/007534048035/scratchpad/data exec .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8012"
+      ],
+      "port": 8012
+    },
+    {
+      "name": "timur-ui-theme",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": [
+        "-c",
+        "cd frontend && TIMUR_BACKEND=http://127.0.0.1:8012 exec npx vite --port 5182 --strictPort"
+      ],
+      "port": 5182
+    }
+  ]
+}

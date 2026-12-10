@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Timur — design preview</title>
+  <style>
+    @font-face { font-family: 'Archivo Variable'; src: url('./assets/fonts/archivo-var.woff2') format('woff2-variations'); font-weight: 100 900; font-stretch: 62% 125%; }
+    @font-face { font-family: 'Atkinson Hyperlegible Next Variable'; src: url('./assets/fonts/atkinson-var.woff2') format('woff2-variations'); font-weight: 200 800; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 32px;
+      background: radial-gradient(800px 500px at 20% -10%, rgba(210,165,78,.09), transparent 60%), #0f0d0b;
+      color: #f1eadd; font-family: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif; }
+    main { width: min(560px, 100%); }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; box-shadow: 0 0 0 1px rgba(210,165,78,.4); }
+    .brand b { font-family: 'Archivo Variable', sans-serif; font-stretch: 94%; font-size: 21px; }
+    .brand span { display: block; font-size: 8.5px; letter-spacing: .18em; text-transform: uppercase; color: #968b7c; margin-top: 3px; }
+    .eyebrow { margin: 42px 0 9px; font-family: 'Archivo Variable', sans-serif; font-stretch: 100%; font-size: 9.5px; font-weight: 650; letter-spacing: .17em; text-transform: uppercase; color: #d2a54e; }
+    h1 { margin: 0; font-family: 'Archivo Variable', sans-serif; font-stretch: 92%; font-size: 38px; font-weight: 660; letter-spacing: -.02em; }
+    p { color: #968b7c; font-size: 14px; line-height: 1.6; max-width: 52ch; }
+    .links { display: flex; flex-direction: column; gap: 9px; margin-top: 26px; }
+    a.card { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid #332b23; border-radius: 11px;
+      background: linear-gradient(180deg, #1d1814, #181410); color: #f1eadd; text-decoration: none; }
+    a.card:hover { border-color: rgba(210,165,78,.5); }
+    a.card b { display: block; font-size: 13.5px; font-weight: 600; }
+    a.card span { display: block; color: #968b7c; font-size: 11px; margin-top: 2px; }
+    a.card .arrow { margin-left: auto; color: #d2a54e; font-size: 17px; }
+    a.card.primary { border-color: rgba(210,165,78,.45); background: rgba(210,165,78,.1); }
+    footer { margin-top: 30px; color: #6e6458; font-size: 10.5px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">
+      <img src="assets/logo-mark.png" alt="">
+      <div><b>Timur</b><span>Design preview</span></div>
+    </div>
+    <p class="eyebrow">The Study · v1</p>
+    <h1>A warm room for your chess.</h1>
+    <p>The full interface proposal, open for review. The preview is static: pages, accents and board palettes work; the engine and your library live in the working app.</p>
+    <div class="links">
+      <a class="card primary" href="mockup.html#analysis">
+        <div><b>Open the interactive design</b><span>Analysis, review, library, trains, settings</span></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="card" href="proposal.html">
+        <div><b>Read the proposal</b><span>Every screen with the design rationale</span></div>
+        <span class="arrow">→</span>
+      </a>
+      <a class="card" href="/">
+        <div><b>Open the working app</b><span>The functional Timur, unchanged</span></div>
+        <span class="arrow">→</span>
+      </a>
+    </div>
+    <footer>Nothing in the working interface has been changed. The redesign is still a proposal.</footer>
+  </main>
+</body>
+</html>
